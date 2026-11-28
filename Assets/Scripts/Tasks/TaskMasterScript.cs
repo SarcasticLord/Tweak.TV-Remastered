@@ -116,7 +116,17 @@ public class TaskMasterScript : MonoBehaviour
     public void StartTaskMasterScript()
     {
         
-        descDisplay = GameObject.FindGameObjectWithTag("DescDisplay").GetComponent<TextMeshProUGUI>();
+        GameObject descObject = GameObject.FindGameObjectWithTag("DescDisplay");
+
+        if (descObject != null)
+        {
+            descDisplay = descObject.GetComponent<TextMeshProUGUI>();
+            Debug.Log("Description display found!");
+        }
+        else
+        {
+            Debug.LogError("Description display NOT found!");
+        }
 
         objectsCollected=0;grafittiCompleted=0;enemiesKilled=0;
         SetTasks();
