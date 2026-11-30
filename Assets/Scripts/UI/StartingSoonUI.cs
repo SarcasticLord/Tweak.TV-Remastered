@@ -24,6 +24,7 @@ public class StartingSoonUI : MonoBehaviour
     private string selectedLevel = "";
 
     public GameObject selectErr;
+    public GameObject levelNotReady;
     
 
     public void SelectAsylum()
@@ -97,6 +98,16 @@ public class StartingSoonUI : MonoBehaviour
     public void CloseErrWindow()
     {
         selectErr.SetActive(false);
+    }
+
+    public void OpenNotReadyWindow()
+    {
+        levelNotReady.SetActive(true);
+    }
+
+    public void CloseNotReadyWindow()
+    {
+        levelNotReady.SetActive(false);
     }
 
      public void RestartLevel()
