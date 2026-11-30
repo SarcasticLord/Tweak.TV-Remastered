@@ -1,3 +1,4 @@
+//Allows text files to be right clicked and instantly created ChatMessgae scriptable object
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;

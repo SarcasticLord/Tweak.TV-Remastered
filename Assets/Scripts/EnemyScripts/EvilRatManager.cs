@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EvilRatManager : BaseEnemy
 {
+    public ChatManager chat;
+    public ChatMessage ratChatMessages;
     //public bool canPickup;
     public GameObject hitbox;
     public Transform attackPoint;
@@ -45,6 +47,13 @@ public class EvilRatManager : BaseEnemy
         agent.enabled = false;
         rb.useGravity = false;
         isPickedUp = true;
+    }
+    protected override void Death()
+    {
+        if(!isDead)
+            chat.PlayReaction( ratChatMessages.modeName , 10f);
+        base.Death();
+
     }
 
     protected override void AttackBehavior()

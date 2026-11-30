@@ -87,10 +87,10 @@ public class BaseItem : MonoBehaviour
         }
     }
 
-    protected virtual void OnDropItem(InputAction.CallbackContext q)
+    protected virtual void OnDropItem(InputAction.CallbackContext drop)
     {
         
-        if (q.ReadValueAsButton())
+        if (drop.ReadValueAsButton())
         {
             if (inInventory && isSelected)
             {
@@ -104,8 +104,6 @@ public class BaseItem : MonoBehaviour
                 rb.useGravity = true;
                 rb.AddForce(transform.forward * 50f);
                 transform.rotation = origRot;
-
-
             }
         }
     }
