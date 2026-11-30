@@ -13,10 +13,8 @@ MonoBehaviour:
   m_Name: reactratsPool
   m_EditorClassIdentifier: Assembly-CSharp::ChatMessage
   modeName: reactrats
-  delayRange: {x: 0.5, y: 2}
+  delayRange: {x: 1, y: 2}
   messages:
-  - messageText: "i\u2019ve seen bigger."
-    weight: 10
   - messageText: Typical new york behavior
     weight: 10
   - messageText: HOA is NOT going to like this.
@@ -28,6 +26,10 @@ MonoBehaviour:
   - messageText: ratJAM
     weight: 10
   - messageText: rat mentioned who cheered
+    weight: 10
+  - messageText: nooo the rat :(
+    weight: 10
+  - messageText: Why would you do that to the rat man?
     weight: 10
   importFile: {fileID: 4900000, guid: 4c71fd3511c3df64397d9888a577746b, type: 3}
   importWeight: 10

@@ -19,7 +19,10 @@ public class ChatManager : MonoBehaviour
 
     [Header("Data")]
     [SerializeField] protected ChatUsernames usernames;
-    [SerializeField] protected ChatMessage[] messagePools;
+    //Put casual chat messages here
+    [SerializeField] protected ChatMessage[] statePool;
+    //Put reactionary chat messages here
+    [SerializeField] protected ChatMessage[] reactionPool;
 
 
     private static readonly string[] colors = 
@@ -34,12 +37,16 @@ public class ChatManager : MonoBehaviour
     private readonly List<PooledMessage> freeMessages = new List<PooledMessage>();
     private readonly Queue<PooledMessage> activeMessages = new Queue<PooledMessage>();
 
+    private ChatMessage currentState;
+    private ChatMessage currentReaction;
+
     private int poolIndex = -1;
     private Coroutine chatRoutine;
     private Coroutine revertRoutine;
     private int basePoolIndex = -1; // pool to return to after a temporary reaction
 
-
+    //Reactions playing take priority over game state messages
+    private ChatMessage ActivePool => currentReaction != null ? currentReaction : currentState;
 
     void Awake()
     {
@@ -51,8 +58,8 @@ public class ChatManager : MonoBehaviour
     void OnEnable()
     {
         // Coroutines stop when the object is disabled, so restart the loop if we were already running
-        if (poolIndex >= 0)
-            SetPool(poolIndex);
+        if (ActivePool != null)
+            RestartLoop();
     }
 
     void OnDisable()
@@ -62,7 +69,8 @@ public class ChatManager : MonoBehaviour
 
     void Start()
     {
-        SetPool(0);
+        if (statePool != null && statePool.Length > 0)
+            SetGameState(statePool[0]);
     }
 
     // ---------- Pool handling ----------
@@ -121,77 +129,107 @@ public class ChatManager : MonoBehaviour
         }
     }
 
-    // ---------- Mode handling ----------
-
-    public void CycleChatSource()
-    {
-        if (messagePools == null || messagePools.Length == 0) return;
-        SetPool((poolIndex + 1) % messagePools.Length);
-    }
 
 
     // ----- Public API for other scripts -----
-
-    // Permanently switch to a pool (cancels any temporary reaction in progress)
-    public void SetPool(int index)
+    // Set the overall mood of chat. If a reaction is playing, the new state takes over when it ends.
+    public void SetGameState(ChatMessage pool)
     {
-        CancelReaction();
-        ApplyPool(index);
-    }
-
-    public void SetPool(ChatMessage pool)
-    {
-        int index = FindPoolIndex(pool);
-        if (index >= 0) SetPool(index);
-        else Debug.LogWarning("ChatController: that pool isn't in the Message Pools array.", this);
-    }
-
-    public bool SetPoolByName(string modeName)
-    {
-        int index = FindPoolIndex(modeName);
-        if (index < 0)
-        {
-            Debug.LogWarning($"ChatController: no pool with mode name \"{modeName}\".", this);
-            return false;
-        }
-
-        SetPool(index);
-        return true;
-    }
-
-    // Temporarily switch to a pool, then return to whatever was active before
-    public bool PlayReaction(string modeName, float duration)
-    {
-        int reactionIndex = FindPoolIndex(modeName);
-        if (reactionIndex < 0)
-        {
-            Debug.LogWarning($"ChatController: no pool with mode name \"{modeName}\".", this);
-            return false;
-        }
-
-        // Remember the pool to return to, but only if a reaction isn't already running
-        if (basePoolIndex < 0) basePoolIndex = poolIndex;
-        if (revertRoutine != null) StopCoroutine(revertRoutine);
-
-        ApplyPool(reactionIndex);
-        revertRoutine = StartCoroutine(RevertAfter(duration));
-        return true;
-    }
-
-    // ----- Internals -----
-
-    private void ApplyPool(int index)
-    {
-        if (messagePools == null || messagePools.Length == 0) return;
-
-        poolIndex = ((index % messagePools.Length) + messagePools.Length) % messagePools.Length;
-        ChatMessage pool = messagePools[poolIndex];
         if (pool == null) return;
 
-        if (chatMode != null)
-            chatMode.text = $"Chat mode: {pool.modeName}";
+        currentState = pool;
 
-        Debug.Log($"Chat mode: {pool.modeName}");
+        if (currentReaction == null)
+            RestartLoop();
+        else
+            UpdateLabel();
+    }
+
+    public bool SetGameState(string modeName)
+    {
+        ChatMessage pool = FindPool(statePool, modeName);
+        if (pool == null)
+        {
+            Debug.LogWarning($"ChatManager: no game state pool with mode name \"{modeName}\".", this);
+            return false;
+        }
+
+        SetGameState(pool);
+        return true;
+    }
+
+    // Debug / button hook: step through the game state pools
+    public void CycleChatSource()
+    {
+        if (statePool == null || statePool.Length == 0) return;
+
+        int index = System.Array.IndexOf(statePool, currentState); // -1 if none yet, which wraps to 0
+        SetGameState(statePool[(index + 1) % statePool.Length]);
+    }
+
+    // ---------- Public API: reactions ----------
+
+    // Play a reaction pool for a while, then go back to the current game state
+    public void PlayReaction(ChatMessage pool, float duration)
+    {
+        if (pool == null) return;
+
+        bool alreadyPlaying = currentReaction == pool;
+        currentReaction = pool;
+
+        // Every call (re)starts the countdown, so a streak of events keeps the reaction going
+        if (revertRoutine != null) StopCoroutine(revertRoutine);
+        revertRoutine = StartCoroutine(RevertAfter(duration));
+
+        // Only restart the chat loop when the reaction actually changes, otherwise repeated calls would flood chat
+        if (!alreadyPlaying)
+            RestartLoop();
+    }
+    // Play a reaction specified by a string for a while, then go back to the current game state
+    public bool PlayReaction(string modeName, float duration)
+    {
+        ChatMessage pool = FindPool(reactionPool, modeName);
+        if (pool == null)
+        {
+            Debug.LogWarning($"ChatManager: no reaction pool with mode name \"{modeName}\".", this);
+            return false;
+        }
+
+        PlayReaction(pool, duration);
+        return true;
+    }
+
+    // End any reaction immediately and return to the game state
+    public void EndReaction()
+    {
+        if (revertRoutine != null) StopCoroutine(revertRoutine);
+        revertRoutine = null;
+
+        if (currentReaction != null)
+        {
+            currentReaction = null;
+            RestartLoop();
+        }
+    }
+
+    // ---------- Internals ----------
+
+    private IEnumerator RevertAfter(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+
+        // Always back to the game state, never to whatever reaction came before
+        revertRoutine = null;
+        currentReaction = null;
+        RestartLoop();
+    }
+
+    private void RestartLoop()
+    {
+        ChatMessage pool = ActivePool;
+        if (pool == null) return;
+
+        UpdateLabel();
 
         // Stop only the chat loop, not every coroutine on this object
         if (chatRoutine != null)
@@ -200,41 +238,28 @@ public class ChatManager : MonoBehaviour
         chatRoutine = StartCoroutine(ChatLoop(pool));
     }
 
-    private IEnumerator RevertAfter(float seconds)
+    private void UpdateLabel()
     {
-        yield return new WaitForSeconds(seconds);
+        if (chatMode == null || currentState == null) return;
 
-        int back = basePoolIndex;
-        revertRoutine = null;
-        basePoolIndex = -1;
-
-        if (back >= 0) ApplyPool(back);
+        chatMode.text = currentReaction != null
+            ? $"Chat mode: {currentState.modeName} + {currentReaction.modeName}"
+            : $"Chat mode: {currentState.modeName}";
     }
 
-    private void CancelReaction()
+    private ChatMessage FindPool(ChatMessage[] pools, string modeName)
     {
-        if (revertRoutine != null) StopCoroutine(revertRoutine);
-        revertRoutine = null;
-        basePoolIndex = -1;
-    }
+        if (pools == null) return null;
 
-    private int FindPoolIndex(ChatMessage pool)
-    {
-        return messagePools == null ? -1 : System.Array.IndexOf(messagePools, pool);
-    }
-
-    private int FindPoolIndex(string modeName)
-    {
-        if (messagePools == null) return -1;
-
-        for (int i = 0; i < messagePools.Length; i++)
+        for (int i = 0; i < pools.Length; i++)
         {
-            if (messagePools[i] != null &&
-                string.Equals(messagePools[i].modeName, modeName, System.StringComparison.OrdinalIgnoreCase))
-                return i;
+            if (pools[i] != null &&
+                string.Equals(pools[i].modeName, modeName, System.StringComparison.OrdinalIgnoreCase))
+                return pools[i];
         }
-        return -1;
+        return null;
     }
+
 
     // ---------- Fake chat loop ----------
 

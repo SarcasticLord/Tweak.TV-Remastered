@@ -58,13 +58,7 @@ public class ChatMessage : ScriptableObject
             messages.Add(new WeightedMessage { messageText = trimmed, weight = importWeight });
             added++;
         }
-
-#if UNITY_EDITOR
-        UnityEditor.EditorUtility.SetDirty(this);
-#endif
-        Debug.Log($"{name}: imported {added} messages from {importFile.name}.", this);
     }
-
 
     public string GetRandomMessage()
     {

@@ -68,7 +68,7 @@ public class PickupAndThrow : MonoBehaviour
     {
         if(pickedUpItem.tag == "Enemy")
         {
-            BaseEnemy enemy = pickedUpItem.GetComponent<BaseEnemy>();
+            EvilRatManager enemy = pickedUpItem.GetComponent<EvilRatManager>();
 
             enemy.isPickedUp = false;
             enemy.currentState = BaseEnemy.EnemyState.Death;
