@@ -18,7 +18,7 @@ public class PlayerInventoryManager : MonoBehaviour
     public GameObject itemSlotPrefab;
 
     public Sprite emptySlot;
-    
+
 
     private void OnEnable()
     {
@@ -37,7 +37,7 @@ public class PlayerInventoryManager : MonoBehaviour
 
         if (itemSlotPrefab != null)
         {
-            for (int i = 0; i < maxItems; i++)
+            for (int i = 0; i < maxItems - 1; i++)
             {
                 GameObject newSlot = Instantiate(itemSlotPrefab);
                 newSlot.transform.parent = hotbar.transform;
@@ -54,23 +54,53 @@ public class PlayerInventoryManager : MonoBehaviour
 
     private void Update()
     {
-        //cycles through each item in the inventory
-        foreach (GameObject item in items)
-        {
-            //Changes slot item icon image to match item in inventory
-            int itemIndex = items.IndexOf(item);
-            Image slotIcon = itemSlots[itemIndex].transform.GetChild(0).GetComponent<Image>();
-            BaseItem itemScript = item.gameObject.GetComponent<BaseItem>();
-            Renderer mesh = item.gameObject.GetComponent<Renderer>();
+        UpdateSelection();
+    }
 
-            //hides items that are not selected
-            if (item != items[selectedItem])
+
+    // Single place that applies the selection. Item i and slot i always share the same index,
+    // so exactly one item and the matching slot are selected at a time.
+    private void UpdateSelection()
+    {
+        // Remove destroyed entries and keep the selected index valid
+        items.RemoveAll(i => i == null);
+        selectedItem = items.Count == 0 ? 0 : Mathf.Clamp(selectedItem, 0, items.Count - 1);
+
+        // Items: only the selected one is flagged and active
+        for (int i = 0; i < items.Count; i++)
+        {
+            bool isSelected = i == selectedItem;
+
+            BaseItem itemScript = items[i].GetComponent<BaseItem>();
+            if (itemScript != null)
+                itemScript.isSelected = isSelected;
+
+            // Only toggle when it actually changes, so OnEnable/OnDisable don't fire every frame
+            if (items[i].activeSelf != isSelected)
+                items[i].SetActive(isSelected);
+        }
+
+        // Slots: icon matches the item at the same index, highlight only on the selected slot.
+        // Slots past the end of the list are reset, so no slot keeps a stale icon or highlight.
+        for (int i = 0; i < itemSlots.Count; i++)
+        {
+            Image slotIcon = itemSlots[i].transform.GetChild(0).GetComponent<Image>();
+            Image selected = itemSlots[i].transform.GetChild(1).GetComponent<Image>();
+
+            bool hasItem = i < items.Count;
+
+            if (hasItem)
             {
-                //mesh.enabled = false;
-                //itemScript.isSelected = false;
-                item.SetActive(false);
+                ItemData itemData = items[i].GetComponent<BaseItem>().itemData;
+                slotIcon.enabled = true;
+                slotIcon.sprite = itemData.icon;
+            }
+            else
+            {
+                slotIcon.sprite = emptySlot;
             }
 
+            selected.enabled = hasItem && i == selectedItem;
         }
     }
 
@@ -88,7 +118,15 @@ public class PlayerInventoryManager : MonoBehaviour
     {
         int itemIndex = items.IndexOf(droppedItem);
         Debug.Log(itemIndex);
-        Image slotIcon = itemSlots[itemIndex].transform.GetChild(0).GetComponent<Image>();
+
+        if (itemIndex >= 0 && itemIndex < itemSlots.Count)
+        {
+            Image slotIcon = itemSlots[itemIndex].transform.GetChild(0).GetComponent<Image>();
+            Image selected = itemSlots[itemIndex].transform.GetChild(1).GetComponent<Image>();
+            slotIcon.sprite = emptySlot;
+            selected.enabled = false;
+        }
+
         RefreshHUDInventory();
     }
 
@@ -103,31 +141,14 @@ public class PlayerInventoryManager : MonoBehaviour
             {
                 selectedItem = 0;
             }
-            BaseItem itemScript = items[selectedItem].gameObject.GetComponent<BaseItem>();
-            Renderer mesh = items[selectedItem].gameObject.GetComponent<Renderer>();
-            //mesh.enabled = true;
-            itemScript.isSelected = true;
-            items[selectedItem].SetActive(true);
             Debug.Log(selectedItem);
+            UpdateSelection();
         }
     }
 
 
     public void RefreshHUDInventory()
     {
-        for (int i = 0; i < itemSlots.Count; i++)
-        {
-            Image icon = itemSlots[i].transform.GetChild(0).GetComponent<Image>();
-
-            if (i < items.Count)
-            {
-                BaseItem item = items[i].GetComponent<BaseItem>();
-                icon.sprite = item.itemData.icon;
-            }
-            else
-            {
-                icon.sprite = emptySlot;
-            }
-        }
+        UpdateSelection();
     }
 }
