@@ -45,13 +45,20 @@ public class PickupAndThrow : MonoBehaviour
 
     public void Pickup() //Run continuously to carry object
     {
+        if (pickedUpItem.tag == "Enemy")
+        {
+            BaseEnemy enemy = pickedUpItem.GetComponent<BaseEnemy>();
+
+            enemy.isPickedUp = true;
+            pickedUpItem.transform.LookAt(cam.transform);
+        }
         pickupInHand = true;
         //Vector3.Lerp(transform.position, player.position+(player.forward*distanceFromCamera), lerpTime);
         itemRb = pickedUpItem.GetComponent<Rigidbody>();
         itemRb.constraints = RigidbodyConstraints.FreezeAll;
         itemRb.useGravity = false;
         pickedUpItem.transform.position = cam.position+(cam.forward*distanceFromCamera);
-        //pickedUpItem.transform.LookAt(cam.transform);
+    
         pickedUpItem.transform.parent = cam.transform;
 
 
@@ -59,6 +66,22 @@ public class PickupAndThrow : MonoBehaviour
     [ContextMenu(nameof(Throw))]
     public void Throw() //Reactivate object functions and launch it
     {
+        if(pickedUpItem.tag == "Enemy")
+        {
+            BaseEnemy enemy = pickedUpItem.GetComponent<BaseEnemy>();
+
+            enemy.isPickedUp = false;
+            enemy.currentState = BaseEnemy.EnemyState.Death;
+
+            pickupInHand = false;
+            pickedUpItem.transform.rotation = Quaternion.Euler(Vector3.zero);
+            itemRb.constraints = RigidbodyConstraints.None;
+            pickedUpItem.transform.parent = null;
+            itemRb = null;
+            pickedUpItem = null;
+            return;
+        }
+
         pickupInHand = false;
         itemRb.constraints = RigidbodyConstraints.None;
         itemRb.useGravity = true;
@@ -91,6 +114,14 @@ public class PickupAndThrow : MonoBehaviour
                             return;
                         }
                         
+                    }
+                    if (target.tag == "Enemy") //Enemy is a rat
+                    {
+                        EvilRatManager rat = target.GetComponent<EvilRatManager>();
+                        if (rat != null)
+                        {
+                            rat.Grabbed();
+                        }
                     }
                     Collider targetCollider = hit.collider;
                     Rigidbody targetRb = targetCollider.GetComponent<Rigidbody>();

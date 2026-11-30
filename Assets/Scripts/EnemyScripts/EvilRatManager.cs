@@ -4,9 +4,7 @@ using UnityEngine;
 
 public class EvilRatManager : BaseEnemy
 {
-    private PickupAndCarry pickup;
     //public bool canPickup;
-    private bool isPickedUp;
     public GameObject hitbox;
     public Transform attackPoint;
     public LayerMask ground;
@@ -25,73 +23,33 @@ public class EvilRatManager : BaseEnemy
      
     }
     protected override void Start()
-    {
-        pickup = gameObject.GetComponent<PickupAndCarry>();
-        
+    {        
         base.Start();
         isPickedUp = false;
-        pickup.enabled = true;
         rb.isKinematic = false;
     }
 
     private void FixedUpdate()
     {
-        PlayerItemInteract interact = pickup.playerInteract;
         Collider[] cols = gameObject.GetComponents<Collider>();
-        if (pickup.enabled && interact.heldObject == this.gameObject)
-        {
-            foreach (Collider col in cols)
-            {
-                col.enabled = false;
-            }
-            isPickedUp = true;
-            currentState = EnemyState.Stunned;
-        }
-        else
-        {
-            foreach (Collider col in cols)
-            {
-                col.enabled = enabled;
-            }
-            if(isPickedUp == true)
-            {
-                isPickedUp = false;
-                currentState = EnemyState.Death;
-            }
-            
-        }
         CheckGround();
         if (grounded)
         {
             rb.isKinematic = false;
         }
     }
-    protected override IEnumerator Stunned()
+    public void Grabbed()
     {
-        PlayerItemInteract interact = pickup.playerInteract;
         rb.isKinematic = false;
-
         agent.velocity = Vector3.zero;
         agent.enabled = false;
-        rb.useGravity = true;
-        pickup.enabled = true;
-
-        yield return new WaitForSeconds(stunDuration);
-        //After stun
-        if (interact.heldObject == this.gameObject)
-        {
-            pickup.Throw();
-        }
-        pickup.enabled = false;
-        agent.enabled = true;
-        //currentState = EnemyState.Chase;
-        yield return null;
-
+        rb.useGravity = false;
+        isPickedUp = true;
     }
 
     protected override void AttackBehavior()
     {
-        if (animator != null)
+        if (animator != null && !isPickedUp)
             animator.SetInteger("EnemyState", (int)EnemyState.Attack);
 
         float distanceToTarget =

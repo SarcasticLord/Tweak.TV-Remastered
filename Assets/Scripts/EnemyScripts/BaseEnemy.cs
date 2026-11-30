@@ -8,7 +8,7 @@ public class BaseEnemy : MonoBehaviour
     public enum EnemyState { Wander, Chase, Attack, Death, Stunned}
     public EnemyState currentState;
 
-    public enum EnemyType { RAT, BEE, STREAMSNIPER }
+    public enum EnemyType { RAT, BEE, STREAMSNIPER, SPIDER }
 
     public EnemyType enemyType;
 
@@ -85,6 +85,9 @@ public class BaseEnemy : MonoBehaviour
 
     //Optional
     protected Animator animator;
+    //For pickup of rats/future enemies
+    public bool isPickedUp;
+
 
     protected virtual void Awake()
     {
@@ -179,8 +182,8 @@ public class BaseEnemy : MonoBehaviour
 
     }
 
-    //Meant to test death, may be removed/altered later
 
+    //Detects Death/Stun Hits
     protected virtual void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("PlayerHitbox"))
@@ -270,16 +273,16 @@ public class BaseEnemy : MonoBehaviour
             ChooseNewWanderPoint();
         }
 
-        //if (ReachedDestination())
-        //{
-        //    agent.ResetPath();
-        //    wanderTimer += Time.deltaTime;
+        if (ReachedDestination())
+        {
+            agent.ResetPath();
+            wanderTimer += Time.deltaTime;
 
-        //    if (wanderTimer >= idleTime)
-        //    {
-        //        ChooseNewWanderPoint();
-        //    }
-        //}
+            if (wanderTimer >= idleTime)
+            {
+                ChooseNewWanderPoint();
+            }
+        }
     }
 
     protected virtual void AttackBehavior()
@@ -334,10 +337,10 @@ public class BaseEnemy : MonoBehaviour
 
     protected virtual void Death()
     {
-        
-        GameController.instance.decreaseCurrEnemyCount(enemyType);
-        blood.SetActive(true);
         agent.enabled = false;
+        GameController.instance.decreaseCurrEnemyCount(enemyType);
+        if (blood)
+            blood.SetActive(true);
         if (animator != null)
             animator.SetInteger("EnemyState", (int)EnemyState.Death);
         if (ghostMat != null)
