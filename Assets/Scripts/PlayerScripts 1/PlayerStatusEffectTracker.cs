@@ -154,8 +154,7 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                 }
                 break;
             case StatusEffect.POISONED:
-                if(poisoned) return;
-                if(_poisonStatus < _poisonStatusLimit)
+                if(!poisoned && _poisonStatus < _poisonStatusLimit)
                 {
                     poisonStatus += value;
                 }
@@ -272,6 +271,7 @@ public class PlayerStatusEffectTracker : MonoBehaviour
             //Cant think of a way to track this to perfectly with current setup 
             //So just used some math instead, if slow lasts for 5 seconds then I decrease the shock status by 20 every 1 second
             shockedStatus -= _shockDecreaseVal;
+            GameController.instance.DecreaseViewerRetention(0.1f);
             yield return new WaitForSeconds(_shockedDecreaseRate);
             if(shockedStatus <= 0)
             {
