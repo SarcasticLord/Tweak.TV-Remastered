@@ -141,7 +141,7 @@ public class PlayerItemInteract : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
 
-                if(level == "asylum")
+                if(level == "asylum" || level == "Center" || level == "Tutorial")
                 {
                     GameController.instance.StopGame();
                     SceneManager.LoadScene(summaryStatsScene);

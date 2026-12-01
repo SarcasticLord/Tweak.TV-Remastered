@@ -24,6 +24,7 @@ public class SpiderManager : BaseEnemy
     protected override void Start()
     {        
         base.Start();
+        GameController.instance.increaseCurrEnemyCount();
     }
 
     private void FixedUpdate()
