@@ -5,6 +5,10 @@ using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
 public class BaseEnemy : MonoBehaviour
 {
+    //Chat variables
+    protected ChatManager chat;
+    [SerializeField] protected ChatMessage chatMessages;
+
     public enum EnemyState { Wander, Chase, Attack, Death, Stunned}
     public EnemyState currentState;
 
@@ -91,6 +95,7 @@ public class BaseEnemy : MonoBehaviour
 
     protected virtual void Awake()
     {
+        chat = GameObject.Find("PlayerCapsule").GetComponentInChildren<ChatManager>();
         currentHealth = health;
         rb = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();

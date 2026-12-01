@@ -81,14 +81,15 @@ public class PickupAndThrow : MonoBehaviour
             pickedUpItem = null;
             return;
         }
-
-        pickupInHand = false;
-        itemRb.constraints = RigidbodyConstraints.None;
-        itemRb.useGravity = true;
-        itemRb.AddForce(cam.forward*throwForce);
-        pickedUpItem.transform.parent = null;
-        itemRb = null;
-
+        else
+        {
+            pickupInHand = false;
+            itemRb.constraints = RigidbodyConstraints.None;
+            itemRb.useGravity = true;
+            itemRb.AddForce(cam.forward * throwForce);
+            pickedUpItem.transform.parent = null;
+            itemRb = null;
+        }
     }
     void OnPickupItem(InputAction.CallbackContext pickup)
     {
