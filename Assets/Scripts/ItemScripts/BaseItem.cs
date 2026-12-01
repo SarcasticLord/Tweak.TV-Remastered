@@ -7,6 +7,8 @@ using UnityEngine.XR;
 
 public class BaseItem : MonoBehaviour
 {
+    //Audio variables
+    protected AudioSource itemAudio;
     protected Rigidbody rb;
     protected CapsuleCollider col;
     public float distance = .3f;
@@ -47,6 +49,10 @@ public class BaseItem : MonoBehaviour
         itemDrop.action.canceled -= OnDropItem;
         useItem.action.performed -= OnUseItem;
         useItem.action.canceled -= OnUseItem;
+    }
+    private void Awake()
+    {
+        itemAudio = gameObject.GetComponent<AudioSource>();
     }
 
     protected virtual void Start()

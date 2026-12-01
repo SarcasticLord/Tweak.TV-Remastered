@@ -90,6 +90,7 @@ public class SpiderManager : BaseEnemy
     }
     protected override void Death()
     {
+        rb.useGravity = false;
         GameController.instance.decreaseCurrEnemyCount(enemyType);
         if (blood != null)
             blood.SetActive(true);
@@ -97,7 +98,6 @@ public class SpiderManager : BaseEnemy
         if (animator != null)
             animator.SetInteger("EnemyState", (int)EnemyState.Death);
         agent.baseOffset = 0f;
-        rb.useGravity = true;
         rb.isKinematic = false;
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;

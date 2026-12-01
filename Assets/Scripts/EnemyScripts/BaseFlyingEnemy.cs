@@ -107,6 +107,11 @@ public class BaseFlyingEnemy : BaseEnemy
 
     protected override void Death()
     {
+        Debug.Log("From Base Enemy: Im so dead, enemy type: " + enemyType);
+        // agent.enabled = false;
+        agent.velocity = Vector3.zero;
+        isDead = true;
+        enemySounds.Stop();
         GameController.instance.decreaseCurrEnemyCount(enemyType);
         if (blood != null)
             blood.SetActive(true);

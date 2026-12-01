@@ -42,6 +42,7 @@ public class BaseBallBat : BaseItem
     {
         batAnim.SetInteger("Attack", 2);
         hitbox.enabled = true;
+        itemAudio.Play();
         yield return new WaitForSeconds(attackCooldown);
         batAnim.SetInteger("Attack", 0);
         hitbox.enabled = false;

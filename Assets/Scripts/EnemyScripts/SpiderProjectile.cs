@@ -41,8 +41,11 @@ public class SpiderProjectile : AttackHitbox
 
     private void SpawnTrap()
     {
-        GameObject trap = Instantiate(webTrap);
-        trap.transform.SetPositionAndRotation(gameObject.transform.position, gameObject.transform.rotation);
-        Destroy(gameObject);
+        if(webTrap != null)
+        {
+            GameObject trap = Instantiate(webTrap);
+            trap.transform.SetPositionAndRotation(gameObject.transform.position, gameObject.transform.rotation);
+            Destroy(gameObject);
+        }
     }
 }

@@ -9,6 +9,10 @@ public class BaseEnemy : MonoBehaviour
     protected ChatManager chat;
     [SerializeField] protected ChatMessage chatMessages;
 
+    //Audio variables
+    protected AudioSource enemySounds;
+
+
     public enum EnemyState { Wander, Chase, Attack, Death, Stunned}
     public EnemyState currentState;
 
@@ -96,6 +100,7 @@ public class BaseEnemy : MonoBehaviour
     protected virtual void Awake()
     {
         chat = GameObject.Find("PlayerCapsule").GetComponentInChildren<ChatManager>();
+        enemySounds = gameObject.GetComponent<AudioSource>();
         currentHealth = health;
         rb = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
@@ -113,6 +118,7 @@ public class BaseEnemy : MonoBehaviour
     protected virtual void Start()
     {
         // Debug.Log("Has blood:" + (blood != null));
+        enemySounds.Play();
         stunTimer = 0f;
         attackTimer = 0f;
         currentState = EnemyState.Wander;
@@ -346,7 +352,7 @@ public class BaseEnemy : MonoBehaviour
         // agent.enabled = false;
         agent.velocity = Vector3.zero;
         isDead = true;
-
+        enemySounds.Stop();
         GameController.instance.decreaseCurrEnemyCount(enemyType);
         if (blood)
             blood.SetActive(true);
