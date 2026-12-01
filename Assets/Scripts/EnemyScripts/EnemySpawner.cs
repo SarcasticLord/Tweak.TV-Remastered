@@ -32,37 +32,13 @@ public class EnemySpawner : MonoBehaviour
         
     }
 
-    void OnTriggerEnter(Collider other) // when the player walks into the circle itll spawn an enemy
-    {
-        if (other.CompareTag("Player"))
-        {
-            isSpawning = true;
-
-        } 
-        //Debug.Log("starting");
-    }
-
-    void OnTriggerExit(Collider other) // when you leave the circle it stops spawning
-    {
-        if (other.CompareTag("Player"))
-        {
-            isSpawning = false;
-            
-            
-        }
-        //Debug.Log("stopping");
-    }
-
-
-    
-
     IEnumerator EnemySpawn() // this spawns them once then will spawn more after x seconds
     {
-        while (true)
+        while (GameController.gameStarted)
         {
             for (int i = 0; i < TweakManager.instance.enemiesToSpawn; i++)
             {
-                if (isSpawning && GameController.instance.increaseCurrEnemyCount())
+                if (GameController.instance.increaseCurrEnemyCount())
                 {
                     if(nextEnemy == 0)
                     {

@@ -95,7 +95,7 @@ public class GameController : MonoBehaviour
     [Header("Click audio")]
     [SerializeField] private AudioSource audio;
 
-    private bool gameStarted = false;
+    public static bool gameStarted = false;
 
     public void Awake()
     {
