@@ -41,7 +41,7 @@ public class BaseFlyingEnemy : BaseEnemy
     protected override void AttackBehavior()
     {
         if (animator != null)
-            animator.SetInteger("EnemyStates", 1);
+            animator.SetInteger("EnemyStates", 2);
         Vector3 direction =
             (chaseTarget.position - transform.position).normalized;
         direction.y = 0f;
@@ -96,13 +96,11 @@ public class BaseFlyingEnemy : BaseEnemy
     {
         if (animator != null)
             animator.SetTrigger("Attack");
-            //animator.ResetTrigger("Attack");
         Vector3 direction =
             (chaseTarget.position - transform.position).normalized;
         agent.velocity = Vector3.zero;
         agent.isStopped = true;
-        yield return new WaitForSeconds(1.15f);
-
+        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
         ShootAttack(direction);
         agent.isStopped = false;
     }
