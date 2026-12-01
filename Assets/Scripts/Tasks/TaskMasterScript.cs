@@ -298,6 +298,7 @@ public class TaskMasterScript : MonoBehaviour
     public void CompleteGrafitti() //Increment object and end task if complete
     {
         grafittiCompleted++;
+        GameController.instance.IncreaseViewerRetention(GameController.ViewerRetentionCategories.VANDALISM, 0.10f);
         SetTasks();
         if (grafittiCompleted >= grafittiSpots)
         {
