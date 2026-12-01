@@ -188,26 +188,26 @@ public class PlayerItemInteract : MonoBehaviour
         Cursor.visible = false;
     }
 
-    void OnInteract(InputValue value)
-    {
-        RaycastHit hit;
+    //void OnInteract(InputValue value)
+    //{
+    //    RaycastHit hit;
 
-        Debug.Log("E");
+    //    Debug.Log("E");
 
-        if(Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, interactDistance))
-        {
-            VentTP vent = hit.collider.GetComponentInChildren<VentTP>();
+    //    if(Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, interactDistance))
+    //    {
+    //        VentTP vent = hit.collider.GetComponentInChildren<VentTP>();
 
-            if(vent != null)
-            {
-                Debug.Log("VENT");
-                vent.Teleport();
-            }
-        }
-        else
-        {
-            Debug.Log("Nothing");
-        }
-    }
+    //        if(vent != null)
+    //        {
+    //            Debug.Log("VENT");
+    //            vent.Teleport();
+    //        }
+    //    }
+    //    else
+    //    {
+    //        Debug.Log("Nothing");
+    //    }
+    //}
         
 }

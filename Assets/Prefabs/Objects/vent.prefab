@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 7674757707074398450}
   m_Layer: 0
   m_Name: ventTPpoint
-  m_TagString: VentPoint
+  m_TagString: Untagged
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -91,7 +91,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -119,31 +119,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1065.007
+      value: -98.584
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 519.275
+      value: 0.8122167
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 19.665
+      value: 25.852
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
-      propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.0000029504295
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -151,7 +151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -207,7 +207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4fe18d4d238494732a9b759b1bb42dd4, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: VentPoint
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -276,8 +276,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 200
-  m_Center: {x: 0, y: 0, z: 200}
+  m_Radius: 141.30556
+  m_Center: {x: -6.0361716e-11, y: 0, z: 141.3056}
 --- !u!54 &7744975405775563524
 Rigidbody:
   m_ObjectHideFlags: 0
