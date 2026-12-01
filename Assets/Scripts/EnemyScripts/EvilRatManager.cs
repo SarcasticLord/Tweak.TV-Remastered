@@ -49,11 +49,11 @@ public class EvilRatManager : BaseEnemy
     }
     protected override void Death()
     {
+        
         if(!isDead && chatMessages)
             chat.PlayReaction( chatMessages.modeName , 10f);
         rb.useGravity = false;
         base.Death();
-
     }
 
     protected override void AttackBehavior()
