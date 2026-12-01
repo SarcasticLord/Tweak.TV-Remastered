@@ -149,12 +149,13 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                     {
                         GameController.instance.DecreaseViewerRetention(0.5f); //Viewer Retention when swarmed is triggered
                         onPlayerStatusChanged?.Invoke(status);
+                        swarmed = true;
                     }
-                    swarmed = true;
+                    
                 }
                 break;
             case StatusEffect.POISONED:
-                if(!poisoned && _poisonStatus < _poisonStatusLimit)
+                if( _poisonStatus < _poisonStatusLimit && !poisoned)
                 {
                     poisonStatus += value;
                 }
@@ -165,8 +166,9 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                         statusEffects.OnPoison();
                         GameController.instance.DecreaseViewerRetention(0.5f);
                         onPlayerStatusChanged?.Invoke(status);
+                        poisoned = true;
                     }
-                    poisoned = true;
+                    
 
                 }
                 break;
@@ -191,8 +193,9 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                         GameController.instance.DecreaseViewerRetention(0.5f);
                         onPlayerStatusChanged?.Invoke(status);
                         statusEffects.OnTrapped();
+                        trapped = true;
                     }
-                    trapped = true;
+                    
                 }
                 break;
             case StatusEffect.CAFFEINATED:
@@ -257,18 +260,17 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                 poisonStatus -= _poisonDecreaseVal * 20; //Empties Status quicker
                 GameController.instance.DecreaseViewerRetention(0.1f);//Decrease viewer retention by 10% every time it ticks down
 
-                yield return new WaitForSeconds(_poisonedDecreaseRate);//TODO: Change the decrease rate when you are affected with the effect
-
                 if (_poisonStatus <= 0)
                 {
                     statusEffects.OnRemovePoison();
                     poisoned = false;
                 }
+                yield return new WaitForSeconds(_poisonedDecreaseRate);//TODO: Change the decrease rate when you are affected with the effect
                 
             }
 
         }
-        _swarmDecreaseCoroutine = null;
+        _poisonDecreaseCoroutine = null;
     }
     private IEnumerator DecreaseShockStatus()
     {
@@ -288,21 +290,7 @@ public class PlayerStatusEffectTracker : MonoBehaviour
         }
         _shockDecreaseCoroutine = null;
     }
-    //private IEnumerator DecreaseTrappedStatus()
-    //{
-    //    //Trap player for 3 seconds
-    //    yield return new WaitForSeconds(1f);
-    //    while(trappedStatus > 0)
-    //    {
-    //        trappedStatus -= _trappedDecreaseVal;
-    //        yield return new WaitForSeconds(_trappededDecreaseRate);
-    //        if(trappedStatus <= 0)
-    //        {
-    //            trapped = false;
-    //        }
-    //    }
-    //    _trappedDecreaseCoroutine = null;
-    //}
+
     private IEnumerator DecreaseTrappedStatus(){ 
         yield return new WaitForSeconds(1f);
         while (trappedStatus > 0)
@@ -319,16 +307,18 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                 //Can change the rate the effect decreases after it has been triggered
                 trappedStatus -= _trappedDecreaseVal * 2; //Empties Status quicker
 
+                yield return new WaitForSeconds(_trappededDecreaseRate);
+
                 if (trappedStatus <= 0)
                 {
-                    trapped = false;
                     statusEffects.OnRemoveTrapped();
+                    trapped = false;
                 }
-                yield return new WaitForSeconds(_trappededDecreaseRate);//TODO: Change the decrease rate when you are affected with the effect
+                
             }
 
         }
-        _swarmDecreaseCoroutine = null;
+        _trappedDecreaseCoroutine = null;
     }
     private IEnumerator DecreaseCaffeinatedStatus()
     {

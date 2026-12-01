@@ -112,7 +112,7 @@ public class BaseEnemy : MonoBehaviour
 
     protected virtual void Start()
     {
-        Debug.Log("Has blood:" + (blood != null));
+        // Debug.Log("Has blood:" + (blood != null));
         stunTimer = 0f;
         attackTimer = 0f;
         currentState = EnemyState.Wander;
