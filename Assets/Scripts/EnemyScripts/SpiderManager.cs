@@ -4,15 +4,16 @@ using UnityEngine;
 
 public class SpiderManager : BaseEnemy
 {
-    [SerializeField] protected float hoverOffset = 10f;
-    [SerializeField] protected float projSpeed = 10f;
-    [SerializeField] protected GameObject spiderProj;
-    [SerializeField] protected Transform attackSpawn;
-    protected bool grounded;
+    
+    //public bool canPickup;
+    public GameObject hitbox;
+    public Transform attackPoint;
+    public LayerMask ground;
+    public bool grounded;
     private void CheckGround()
     {
         // Raycast from the player's position downward
-        if (Physics.Raycast(transform.position, Vector3.down, 5f, groundMask))
+        if (Physics.Raycast(transform.position, Vector3.down, 5f, ground))
         {
             grounded = true;
         }
@@ -24,6 +25,7 @@ public class SpiderManager : BaseEnemy
     protected override void Start()
     {        
         base.Start();
+        rb.isKinematic = false;
     }
 
     private void FixedUpdate()
@@ -38,26 +40,8 @@ public class SpiderManager : BaseEnemy
 
     protected override void AttackBehavior()
     {
-        if (animator != null)
-            animator.SetInteger("EnemyStates", 2);
-        Vector3 direction =
-            (chaseTarget.position - transform.position).normalized;
-        direction.y = 0f;
-
-        Quaternion lookRotation =
-            Quaternion.LookRotation(direction);
-
-
-
-        if (!targetVisible)
-        {
-            if (lastSeenTimer <= targetMemoryTime)
-            {
-                currentState = EnemyState.Chase;
-                ChaseTarget();
-            }
-            return;
-        }
+        if (animator != null && !isPickedUp)
+            animator.SetInteger("EnemyState", (int)EnemyState.Attack);
 
         float distanceToTarget =
             Vector3.Distance(transform.position,
@@ -66,74 +50,30 @@ public class SpiderManager : BaseEnemy
         if (distanceToTarget > attackRange)
         {
             currentState = EnemyState.Chase;
+            canAttack = false;
             return;
         }
 
+        if (canAttack)
+        {
+            agent.velocity = Vector3.zero;
+            Instantiate(hitbox, attackPoint);
+
+            canAttack = false;
+        }
+        Vector3 direction =
+            chaseTarget.position - transform.position;
+
+        direction.y = 0f;
+
+        Quaternion lookRotation =
+            Quaternion.LookRotation(direction);
 
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
             lookRotation,
             10f * Time.deltaTime);
-
-
-        if (canAttack)
-        {
-            StartCoroutine(SpiderAttack());
-            canAttack = false;
-        }
     }
-    protected virtual void ShootAttack(Vector3 dir)
-    {
-        GameObject bullet = Instantiate(spiderProj, attackSpawn.position, attackSpawn.rotation);
-        bullet.GetComponent<Rigidbody>().AddForce(dir * projSpeed, ForceMode.VelocityChange);
-    }
-    protected override void Death()
-    {
-        GameController.instance.decreaseCurrEnemyCount(enemyType);
-        if (blood != null)
-            blood.SetActive(true);
-        agent.enabled = false;
-        if (animator != null)
-            animator.SetInteger("EnemyState", (int)EnemyState.Death);
-        agent.baseOffset = 0f;
-        rb.useGravity = true;
-        rb.isKinematic = false;
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
-        //GameController.instance.Decrease();
-        Destroy(gameObject, 5);
-
-    }
-    protected override void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("PlayerHitbox"))
-        {
-            if (currentHealth > 1 && currentState != EnemyState.Stunned)
-            {
-                Debug.Log("Hit once! Stun");
-                currentState = EnemyState.Stunned;
-                currentHealth--;
-            }
-            else
-            {
-                Debug.Log("Death");
-                currentState = EnemyState.Death;
-            }
-        }
-    }
-
-    IEnumerator SpiderAttack()
-    {
-        if (animator != null)
-            animator.SetTrigger("Attack");
-        Vector3 direction =
-            (chaseTarget.position - transform.position).normalized;
-        agent.velocity = Vector3.zero;
-        agent.isStopped = true;
-        yield return new WaitForSeconds(cooldown);
-        ShootAttack(direction);
-        agent.isStopped = false;
-    }
-
+    
 
 }

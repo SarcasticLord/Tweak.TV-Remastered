@@ -623,10 +623,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeeSting
   duration: 5
-  target: []
+  target:
+  - Player
   groundDestroy: 1
-  playerStatusTracker: {fileID: 0}
-  beeStingStrength: 55
+  playerStatus: {fileID: 0}
 --- !u!135 &-4420714200200973192
 SphereCollider:
   m_ObjectHideFlags: 0
