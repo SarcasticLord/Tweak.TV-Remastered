@@ -52,7 +52,16 @@ public class Crowbar : BaseItem
                         targetRb.AddForce(directionToCaster * 5, ForceMode.Impulse);
 
                     }
-                    Destroy(hit.collider.gameObject, 5f);                
+                    Destroy(hit.collider.gameObject, 5f);
+                }
+                if (target.CompareTag("VentPoint"))
+                {
+                    Debug.Log("Teleporting...");
+                    VentTP vent = target.gameObject.GetComponentInChildren<VentTP>();
+                    if (vent != null)
+                    {
+                        vent.Teleport();
+                    }
                 }
             }
         }
