@@ -27,7 +27,7 @@ public class SummaryUI : MonoBehaviour
         totalStreamTime.text = string.Format("{0:00}:{1:00}:{2:00}", hours, minutes, seconds);
         
         GameController.instance.ConvertViewsToSubscribers();
-        subscribersGained.text = GameController.instance.subscribersGained.ToString();
+        subscribersGained.text = " " + GameController.instance.subscribersGained.ToString();
 
     }
 
