@@ -19,7 +19,7 @@ public class Crowbar : BaseItem
     {
         if (isSelected && use.ReadValueAsButton())
         {
-            Debug.Log("Crowbare input read");
+            Debug.Log("Crowbar input read");
             Vector3 rayOrigin = cam.position;
             Vector3 rayDirection = cam.forward;
 
@@ -28,7 +28,7 @@ public class Crowbar : BaseItem
             if (Physics.Raycast(rayOrigin, rayDirection * 10f, out hit, maxDistance, ~ignoreLayer))
             {
                 GameObject target = hit.transform.gameObject;
-                Debug.Log(target.name);
+                Debug.Log("Crowbar Hit: " + target.name);
 
                 if (target.CompareTag("Crowable"))
                 {
