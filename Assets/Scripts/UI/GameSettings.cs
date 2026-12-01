@@ -55,7 +55,7 @@ public class GameSettings : MonoBehaviour
         
 
         // camera sense
-        float saveSense = PlayerPrefs.GetFloat("CameraSense", 2f);
+        float saveSense = PlayerPrefs.GetFloat("CameraSense", 0.5f);
         if (SenseSlider != null)
         {
             SenseSlider.value = saveSense;

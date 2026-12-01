@@ -410958,6 +410958,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExitManager
   exitTrain: {fileID: 324156042}
   exitDoor: {fileID: 0}
+  exitWall: {fileID: 0}
+  exitTutorialText: {fileID: 0}
 --- !u!114 &2018870234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434217,6 +434219,7 @@ MonoBehaviour:
   exitSubwayTask: {fileID: 0}
   exitCenterTask: {fileID: 0}
   exitAsylumTask: {fileID: 0}
+  exitTutorialTask: {fileID: 0}
   descDisplay: {fileID: 1733674185}
   objectsNeededForTask: 1
   objectsCollected: 0
@@ -434227,6 +434230,7 @@ MonoBehaviour:
   asylumTasks: []
   subwayTasks: []
   centerTasks: []
+  tutorialTasks: []
   escapeTask: {fileID: 0}
   level: subway
   coffeeTaskItem: {fileID: 676110504836972351, guid: 05f1ade1529977b4f9003d69917bdc54, type: 3}
