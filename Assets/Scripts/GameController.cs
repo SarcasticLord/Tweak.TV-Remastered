@@ -56,19 +56,19 @@ public class GameController : MonoBehaviour
 
     public enum ViewerRetentionCategories {TASK, SHMOVEMENT, VIOLENCE, RISKY, VANDALISM}
 
-    [SerializeField] private float baseShmovementMult = 2f;
-    private float shmovementMult;
-    [SerializeField] private float baseViolenceMult = 2f;
-    private float violenceMult;
-    [SerializeField] private float baseRiskyMult = 2f;
-    private float riskyMult;
-    [SerializeField] private float baseVandalismMult = 2f;
-    private float vandalismMult;
+    private float baseShmovementMult = 2f;
+    [SerializeField]private float shmovementMult;
+    private float baseViolenceMult = 2f;
+    [SerializeField] private float violenceMult;
+    private float baseRiskyMult = 2f;
+    [SerializeField] private float riskyMult;
+    private float baseVandalismMult = 2f;
+    [SerializeField] private float vandalismMult;
 
-    [SerializeField] private float baseEasyEnemyMult = 2f;
-    private float easyEnemyMult;
-    [SerializeField] private float baseMidEnemyMult = 2f;
-    private float midEnemyMult;
+    private float baseEasyEnemyMult = 2f;
+    [SerializeField] private float easyEnemyMult;
+    private float baseMidEnemyMult = 2f;
+    [SerializeField] private float midEnemyMult;
     private float viewChangeTime;
     #endregion
 
@@ -272,7 +272,7 @@ public class GameController : MonoBehaviour
                 break;
             case ViewerRetentionCategories.RISKY:
                 viewerRetention += increaseViewerRetention * riskyMult;
-                riskyMult = Mathf.Clamp(riskyMult - 0.01f, 0, baseRiskyMult);
+                riskyMult = Mathf.Clamp(riskyMult - 0.05f, 0, baseRiskyMult);
                 break;
             case ViewerRetentionCategories.VANDALISM:
                 viewerRetention += increaseViewerRetention * vandalismMult;
@@ -337,6 +337,7 @@ public class GameController : MonoBehaviour
             {
                 yield return new WaitForSecondsRealtime(5f); 
                 streamSniperSpawnChance = UnityEngine.Random.Range(0f,1f);
+                currentStreamSniperSpawnChance -= 0.1f;
                 //If spawn chance fails, wait 5 seconds before trying again
             }
             yield return waitTime;
