@@ -342,8 +342,11 @@ public class BaseEnemy : MonoBehaviour
 
     protected virtual void Death()
     {
-        agent.enabled = false;
+        Debug.Log("From Base Enemy: Im so dead, enemy type: " + enemyType);
+        // agent.enabled = false;
+        agent.velocity = Vector3.zero;
         isDead = true;
+
         GameController.instance.decreaseCurrEnemyCount(enemyType);
         if (blood)
             blood.SetActive(true);

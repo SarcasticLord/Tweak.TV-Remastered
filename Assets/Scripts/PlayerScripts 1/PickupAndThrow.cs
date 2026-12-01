@@ -66,7 +66,7 @@ public class PickupAndThrow : MonoBehaviour
     [ContextMenu(nameof(Throw))]
     public void Throw() //Reactivate object functions and launch it
     {
-        if(pickedUpItem.tag == "Enemy")
+        if(pickedUpItem.tag == "Enemy" )
         {
             EvilRatManager enemy = pickedUpItem.GetComponent<EvilRatManager>();
 
@@ -121,6 +121,7 @@ public class PickupAndThrow : MonoBehaviour
                         EvilRatManager rat = target.GetComponent<EvilRatManager>();
                         if (rat != null)
                         {
+                            
                             rat.Grabbed();
                         }
                     }
@@ -128,6 +129,8 @@ public class PickupAndThrow : MonoBehaviour
                     Rigidbody targetRb = targetCollider.GetComponent<Rigidbody>();
                     if (targetRb != null)
                     {
+                        Debug.Log("From PickupAndThrow: " + target);
+                        pickupInHand = target;
                         pickedUpItem = target;
                         Pickup();
                     }
