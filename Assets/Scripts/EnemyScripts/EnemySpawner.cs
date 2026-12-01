@@ -34,7 +34,7 @@ public class EnemySpawner : MonoBehaviour
 
     IEnumerator EnemySpawn() // this spawns them once then will spawn more after x seconds
     {
-        while (GameController.gameStarted)
+        while (true)
         {
             for (int i = 0; i < TweakManager.instance.enemiesToSpawn; i++)
             {
