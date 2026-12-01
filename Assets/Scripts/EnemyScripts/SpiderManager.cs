@@ -1,0 +1,79 @@
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class SpiderManager : BaseEnemy
+{
+    
+    //public bool canPickup;
+    public GameObject hitbox;
+    public Transform attackPoint;
+    public LayerMask ground;
+    public bool grounded;
+    private void CheckGround()
+    {
+        // Raycast from the player's position downward
+        if (Physics.Raycast(transform.position, Vector3.down, 5f, ground))
+        {
+            grounded = true;
+        }
+        else
+        {
+            grounded = false;
+        }
+    }
+    protected override void Start()
+    {        
+        base.Start();
+        rb.isKinematic = false;
+    }
+
+    private void FixedUpdate()
+    {
+        Collider[] cols = gameObject.GetComponents<Collider>();
+        CheckGround();
+        if (grounded)
+        {
+            rb.isKinematic = false;
+        }
+    }
+
+    protected override void AttackBehavior()
+    {
+        if (animator != null && !isPickedUp)
+            animator.SetInteger("EnemyState", (int)EnemyState.Attack);
+
+        float distanceToTarget =
+            Vector3.Distance(transform.position,
+                             chaseTarget.position);
+
+        if (distanceToTarget > attackRange)
+        {
+            currentState = EnemyState.Chase;
+            canAttack = false;
+            return;
+        }
+
+        if (canAttack)
+        {
+            agent.velocity = Vector3.zero;
+            Instantiate(hitbox, attackPoint);
+
+            canAttack = false;
+        }
+        Vector3 direction =
+            chaseTarget.position - transform.position;
+
+        direction.y = 0f;
+
+        Quaternion lookRotation =
+            Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            lookRotation,
+            10f * Time.deltaTime);
+    }
+    
+
+}

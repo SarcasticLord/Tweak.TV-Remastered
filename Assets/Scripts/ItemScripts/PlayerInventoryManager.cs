@@ -37,7 +37,7 @@ public class PlayerInventoryManager : MonoBehaviour
 
         if (itemSlotPrefab != null)
         {
-            for (int i = 0; i < maxItems - 1; i++)
+            for (int i = 0; i < maxItems; i++)
             {
                 GameObject newSlot = Instantiate(itemSlotPrefab);
                 newSlot.transform.parent = hotbar.transform;
