@@ -85,7 +85,7 @@ public class PlayerStatusEffectTracker : MonoBehaviour
     #region Trapped Status
     private static float _trappedStatus = 0.0f;
     private float _trappedStatusLimit = 100.0f;
-    private float _trappedDecreaseVal = 34f;
+    private float _trappedDecreaseVal = 17f;
     private float _trappededDecreaseRate = 1f;
     public bool trapped = false;
     private Coroutine _trappedDecreaseCoroutine;
@@ -181,11 +181,18 @@ public class PlayerStatusEffectTracker : MonoBehaviour
                 }
                 break;
             case StatusEffect.TRAPPED:
-                if(!trapped)
+                if (trappedStatus < _trappedStatusLimit && !trapped)
                 {
-                    trappedStatus = 100f;
-                    GameController.instance.DecreaseViewerRetention(0.5f);
-                    onPlayerStatusChanged?.Invoke(status);
+                    trappedStatus += value;
+                }
+                else
+                {
+                    if (!trapped)
+                    {
+                        GameController.instance.DecreaseViewerRetention(0.5f);
+                        onPlayerStatusChanged?.Invoke(status);
+                        statusEffects.OnTrapped();
+                    }
                     trapped = true;
                 }
                 break;
@@ -281,20 +288,47 @@ public class PlayerStatusEffectTracker : MonoBehaviour
         }
         _shockDecreaseCoroutine = null;
     }
-    private IEnumerator DecreaseTrappedStatus()
-    {
-        //Trap player for 3 seconds
+    //private IEnumerator DecreaseTrappedStatus()
+    //{
+    //    //Trap player for 3 seconds
+    //    yield return new WaitForSeconds(1f);
+    //    while(trappedStatus > 0)
+    //    {
+    //        trappedStatus -= _trappedDecreaseVal;
+    //        yield return new WaitForSeconds(_trappededDecreaseRate);
+    //        if(trappedStatus <= 0)
+    //        {
+    //            trapped = false;
+    //        }
+    //    }
+    //    _trappedDecreaseCoroutine = null;
+    //}
+    private IEnumerator DecreaseTrappedStatus(){ 
         yield return new WaitForSeconds(1f);
-        while(trappedStatus > 0)
+        while (trappedStatus > 0)
         {
-            trappedStatus -= _trappedDecreaseVal;
-            yield return new WaitForSeconds(_trappededDecreaseRate);
-            if(trappedStatus <= 0)
+
+            //Decrease rate when swarmed status has not been activated
+            if (!trapped)
             {
-                trapped = false;
+                trappedStatus -= _trappedDecreaseVal;
+                yield return new WaitForSeconds(_trappededDecreaseRate);
             }
+            else
+            {
+                //Can change the rate the effect decreases after it has been triggered
+                trappedStatus -= _trappedDecreaseVal * 2; //Empties Status quicker
+
+                if (trappedStatus <= 0)
+                {
+                    trapped = false;
+                    statusEffects.OnRemoveTrapped();
+                }
+                yield return new WaitForSeconds(_trappededDecreaseRate);//TODO: Change the decrease rate when you are affected with the effect
+            }
+
         }
-        _trappedDecreaseCoroutine = null;
+        _swarmDecreaseCoroutine = null;
     }
     private IEnumerator DecreaseCaffeinatedStatus()
     {

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1914995918265999641}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4288101270858502381}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Abdomen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73,7 +73,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 869054473011557413}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +105,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5590300103168032026}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137,7 +137,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7535745390111989645}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,7 +169,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3654568834578151639}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8280887030497331025}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackFoot.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -232,7 +232,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 273871818249624319}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontFoot2.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,7 +263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7099208531387191732}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4621110903612468601}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -327,7 +327,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8360930243567831924}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -359,7 +359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4802720061607427801}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390,7 +390,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8876237718910210837}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackFoot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -422,7 +422,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8665039812258445419}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thorax
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -454,7 +454,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7890839110212418169}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Abdomen_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -476,6 +476,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4288101270858502381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2417756578847759545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7917571814783815914}
+  m_Layer: 7
+  m_Name: ShootPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7917571814783815914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2417756578847759545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5870455737208062687}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2470616786395272130
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,7 +516,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5913921371654212859}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -517,7 +548,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1788462320865610850}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontFoot.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549,7 +580,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7747406063099881148}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontFoot.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -580,7 +611,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5692116246611218096}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontFoot.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -611,7 +642,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 542573841495648613}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoleTarget.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -643,7 +674,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7387014252668162822}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -675,7 +706,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6596988169444093167}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -707,7 +738,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6670175501754943966}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -739,7 +770,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4983837853702435191}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -771,7 +802,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8134557750002712448}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -803,7 +834,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2974432214205684343}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -835,7 +866,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5182961699615537450}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackFoot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -867,7 +898,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6710562641555350132}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -899,7 +930,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8841247187615259364}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -931,7 +962,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8895760913118728006}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontFoot.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -962,7 +993,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1321205194330764076}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -994,7 +1025,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8526246283120847919}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1025,7 +1056,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1454876189088063349}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1056,7 +1087,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2164732614165501697}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1087,7 +1118,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1490424907986469807}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackFoot.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1119,7 +1150,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4941459927129286962}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1152,13 +1183,15 @@ GameObject:
   - component: {fileID: 5870455737208062687}
   - component: {fileID: 227288803233601568}
   - component: {fileID: 5414342778565314963}
-  - component: {fileID: 2334641118036638478}
   - component: {fileID: 6993231244146046368}
   - component: {fileID: 6446173796666865793}
   - component: {fileID: 2908777184093219886}
-  m_Layer: 0
+  - component: {fileID: -1020607292166708791}
+  - component: {fileID: 4381332377235770740}
+  - component: {fileID: 6613734458190149404}
+  m_Layer: 7
   m_Name: Spider
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1176,6 +1209,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7917571814783815914}
   - {fileID: 1384276083681682391}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1306,54 +1340,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &2334641118036638478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6332127267514724864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5d470545b900d442800995a4845c2df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseEnemy
-  chatMessages: {fileID: 0}
-  currentState: 0
-  enemyType: 3
-  blood: {fileID: 0}
-  ghostMat: {fileID: 0}
-  health: 3
-  jumpTime: 3
-  jumpHeight: 3
-  wanderSpeed: 3
-  wanderRadius: 10
-  wanderInterval: 5
-  wanderTimer: 0
-  wanderTolerance: 1
-  idleTime: 5
-  chaseSpeed: 5
-  attackRange: 10
-  cooldown: 3
-  stunObj: {fileID: 0}
-  stunTimer: 0
-  stunDuration: 999
-  stunCooldown: 1
-  detectionAngle: 60
-  detectionRange: 10
-  obstructionMask:
-    serializedVersion: 2
-    m_Bits: 64
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 8
-  lookInterval: 0.1
-  targetMemoryTime: 3
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 64
-  rayOrigin: {fileID: 5870455737208062687}
-  isPickedUp: 0
 --- !u!95 &6993231244146046368
 Animator:
   serializedVersion: 7
@@ -1421,6 +1407,104 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 2
   m_Center: {x: -0.00097090006, y: 0.5, z: -0.15964556}
+--- !u!136 &-1020607292166708791
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6332127267514724864}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 2
+  m_Center: {x: -0.00097090006, y: 0.5, z: -0.15964556}
+--- !u!114 &4381332377235770740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6332127267514724864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085eea97b786baf4392e7c64430245be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpiderManager
+  chatMessages: {fileID: 0}
+  currentState: 0
+  enemyType: 3
+  blood: {fileID: 0}
+  ghostMat: {fileID: 0}
+  health: 3
+  jumpTime: 3
+  jumpHeight: 3
+  wanderSpeed: 2
+  wanderRadius: 1
+  wanderInterval: 5
+  wanderTimer: 0
+  wanderTolerance: 1
+  idleTime: 10
+  chaseSpeed: 4
+  attackRange: 5
+  cooldown: 0.5
+  stunObj: {fileID: 0}
+  stunTimer: 0
+  stunDuration: 999
+  stunCooldown: 1
+  detectionAngle: 180
+  detectionRange: 15
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 64
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 8
+  lookInterval: 0.1
+  targetMemoryTime: 5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  rayOrigin: {fileID: 5870455737208062687}
+  isPickedUp: 0
+  hoverOffset: 10
+  projSpeed: 15
+  spiderProj: {fileID: 4176448537075962095, guid: bd718c551fa70244481734deba326581, type: 3}
+  attackSpawn: {fileID: 7917571814783815914}
+--- !u!136 &6613734458190149404
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6332127267514724864}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 2
+  m_Center: {x: -0.00097090006, y: 0.5, z: -0.15964556}
 --- !u!1 &6366255963628596400
 GameObject:
   m_ObjectHideFlags: 0
@@ -1430,7 +1514,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4573654512818584865}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1462,7 +1546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3240391097536037524}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackFoot.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1493,7 +1577,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2210948722630758146}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoleTarget.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1524,7 +1608,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6089206683830587563}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1566,7 +1650,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5060621499906710411}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontFoot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1598,7 +1682,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8450077014979687832}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackFoot.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1630,7 +1714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2160746007841772577}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1661,7 +1745,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6879929853210268245}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1692,7 +1776,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5235166410345319619}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BackLeg.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1724,7 +1808,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4475692916496021466}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Head_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1755,7 +1839,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 11148359773425679}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackFoot.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1786,7 +1870,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7094746930919532614}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1818,7 +1902,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7158706739313098325}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontFoot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1850,7 +1934,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8980345792486548698}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1881,7 +1965,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8099786169145144561}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1913,7 +1997,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1384276083681682391}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: SpiderArmature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1945,7 +2029,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2490238963606737233}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoleTarget.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1976,7 +2060,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5553255334800666177}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidFrontLeg.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2008,7 +2092,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7516668299019566682}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackFoot.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2039,7 +2123,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3402930762728473442}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontFoot2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2071,7 +2155,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2261765986845076796}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoleTarget.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2103,7 +2187,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1943740274564797754}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2144,7 +2228,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6909132274717973875}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MidBackLeg.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2176,7 +2260,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1865166244202554035}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrontLeg2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class EvilRatManager : BaseEnemy
 {
-    
+
     //public bool canPickup;
-    public GameObject hitbox;
-    public Transform attackPoint;
-    public LayerMask ground;
-    public bool grounded;
+    [SerializeField] protected GameObject hitbox;
+    [SerializeField] protected Transform attackPoint;
+    [SerializeField] protected LayerMask ground;
+    protected bool grounded;
     private void CheckGround()
     {
         // Raycast from the player's position downward
