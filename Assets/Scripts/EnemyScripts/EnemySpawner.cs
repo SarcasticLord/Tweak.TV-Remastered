@@ -5,8 +5,8 @@ public class EnemySpawner : MonoBehaviour
 {
 
     public Transform EnemyPoint;
-    public GameObject Rat; 
-    public GameObject Bee;
+    public GameObject Enemy1; 
+    public GameObject Enemy2;
     public GameObject EnemyExists;
     
 
@@ -42,12 +42,12 @@ public class EnemySpawner : MonoBehaviour
                 {
                     if(nextEnemy == 0)
                     {
-                        EnemyExists = Instantiate(Rat, EnemyPoint.position, facingRight ? EnemyPoint.rotation : Quaternion.Euler(-90, 0, 0));
+                        EnemyExists = Instantiate(Enemy1, EnemyPoint.position, facingRight ? EnemyPoint.rotation : Quaternion.Euler(-90, 0, 0));
                         nextEnemy = 1;
                     }
                     else
                     {
-                        EnemyExists = Instantiate(Bee, EnemyPoint.position, facingRight ? EnemyPoint.rotation : Quaternion.Euler(-90, 0, 0));
+                        EnemyExists = Instantiate(Enemy2, EnemyPoint.position, facingRight ? EnemyPoint.rotation : Quaternion.Euler(-90, 0, 0));
                         nextEnemy = 0;
                     }
                     
