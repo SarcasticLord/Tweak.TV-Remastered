@@ -188,6 +188,9 @@ public class GrafittiChallenge : MonoBehaviour
             inputImages[minigameCursor].transform.rotation=Quaternion.Euler(0, 0, 0);
             minigameCursor++;
             if(minigameCursor==directionOrder.Length){Deactivate();}
+            AudioSource audioSource = wallTaskEnder.GetComponent<AudioSource>();
+            audioSource.pitch=Random.Range(.8f, 1.2f);
+            audioSource.Play();
         }
         else
         {

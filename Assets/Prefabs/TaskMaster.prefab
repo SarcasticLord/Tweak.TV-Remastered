@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2608927726667670184}
   - component: {fileID: 3508133229675528306}
   - component: {fileID: 6995368675044081879}
-  - component: {fileID: 9161870935327133908}
   - component: {fileID: 4008904457459589126}
   - component: {fileID: 6514894927658121349}
   m_Layer: 0
@@ -51,9 +50,10 @@ MonoBehaviour:
   availableTasks: []
   endTask: {fileID: 0}
   exitSubwayTask: {fileID: 11400000, guid: b6a13c29f6dc9304394754be7d0fbdb6, type: 2}
+  exitCenterTask: {fileID: 0}
   exitAsylumTask: {fileID: 11400000, guid: 931a0b3f0893f6b4f9822709ea15caff, type: 2}
+  exitTutorialTask: {fileID: 0}
   descDisplay: {fileID: 0}
-  viewTracker: {fileID: 0}
   objectsNeededForTask: 5
   objectsCollected: 0
   enemiesLeftAlive: 10
@@ -70,6 +70,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 48bf57fcfc4b0f949ad0c275b6e3f801, type: 2}
   - {fileID: 11400000, guid: 9195fadadd2add34fae965b4b5b1f9c2, type: 2}
   - {fileID: 11400000, guid: 45a9ebc8a02432a408effd72622e2266, type: 2}
+  centerTasks: []
+  tutorialTasks: []
   escapeTask: {fileID: 11400000, guid: 0fcfc0a31663b5d4db394f43d1123434, type: 2}
   level: 
   coffeeTaskItem: {fileID: 676110504836972351, guid: 05f1ade1529977b4f9003d69917bdc54, type: 3}
@@ -109,26 +111,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 9869cdcb28e927b44bede10cc56d6e46, type: 2}
   - {fileID: 2100000, guid: fb2763d1984b8b04f842d4ac8ba2152d, type: 2}
   wallTaskEnder: {fileID: 0}
---- !u!114 &9161870935327133908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850463778868321185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87ca8237b3c0cdd4aac4e9b8fa4fe841, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewTracker
-  streamSniperSpawned: 0
-  baseNumber: -50
-  baseModifier: 2
-  displayNumber: 0
-  baseOffset: 2000
-  slowingFactor: 20
-  streamSniper: {fileID: 0}
-  streamSniperSpawnpoint: {fileID: 0}
 --- !u!114 &4008904457459589126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,7 +125,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TweakManager
   doubleViewSpeed: 0
   alwaysPoison: 0
-  moreBearTraps: 0
+  moreBearTraps: 1
   moreEnemies: 0
   streamSniperImmediately: 0
   deactivateLights: 0
@@ -151,7 +133,7 @@ MonoBehaviour:
   allLights: []
   allBonusSpawnAreas: []
   allBonusTrapAreas: []
-  bearTrap: {fileID: 1865467616548538108, guid: d387461cd09125b4b87d7ca26109ad83, type: 3}
+  bearTrap: {fileID: 3983715939478388846, guid: 562914a64aa17344aaafd7ff83339f5c, type: 3}
   enemiesToSpawn: 1
   tweakAddedBar: {fileID: 0}
   doubleViewSpeedPhrase: Views decline faster

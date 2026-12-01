@@ -11,6 +11,10 @@ public class BearTrap : BaseTrap
     private PlayerStatusEffectTracker _playerStatus;
 
     private bool spawnedClosedTrap = false;
+    public GameObject brokenObject;
+    AudioSource audioSource;
+
+
 
 
     protected override void OnTriggerEnter(Collider col)
@@ -34,10 +38,18 @@ public class BearTrap : BaseTrap
             }
             gameObject.GetComponent<MeshRenderer>().enabled = false;
         }
+        if (col.CompareTag("PlayerHitbox"))
+        {
+            Instantiate(brokenObject, transform.position, transform.rotation);
+            Destroy(gameObject);
+        }
     }
+
     protected override void FixedUpdate()
     {
 
     }
+
+    
 
 }
