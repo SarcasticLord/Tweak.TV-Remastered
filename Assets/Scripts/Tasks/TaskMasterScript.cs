@@ -123,9 +123,7 @@ public class TaskMasterScript : MonoBehaviour
 
     public void StartTaskMasterScript()
     {
-        if (availableTasks[0]==exitAsylumTask || availableTasks[0]==exitCenterTask || 
-        availableTasks[0]==exitSubwayTask || availableTasks[0]==exitTutorialTask)
-        {
+        
             availableTasks.Clear();
             switch (level)
             {
@@ -150,7 +148,7 @@ public class TaskMasterScript : MonoBehaviour
                     Debug.LogError("You shouldn't be here :3");
                     break;
             }
-        }
+        
         
 
         GameObject descObject = GameObject.FindGameObjectWithTag("DescDisplay");
