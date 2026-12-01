@@ -829,7 +829,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3318121, y: 1.3081743, z: 3.9152555}
+  m_Size: {x: 1.3318121, y: 1.3081743, z: 2.75}
   m_Center: {x: 0, y: 0.74011844, z: 0.29053354}
 --- !u!54 &5227440626975735790
 Rigidbody:
@@ -867,7 +867,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5622047900825028132}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 2.01
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -921,7 +921,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3318121, y: 1.3081743, z: 3.9152555}
+  m_Size: {x: 1.3318121, y: 1.3081743, z: 2.75}
   m_Center: {x: 0, y: 0.74011844, z: 0.29053354}
 --- !u!114 &-8273191587369313736
 MonoBehaviour:
@@ -976,7 +976,6 @@ MonoBehaviour:
   ground:
     serializedVersion: 2
     m_Bits: 64
-  grounded: 0
 --- !u!137 &4666796502805945138
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
