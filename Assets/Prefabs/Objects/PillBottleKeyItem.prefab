@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 5685523260408550478}
   - component: {fileID: 4432147884274760698}
   - component: {fileID: 6659076439772797018}
+  - component: {fileID: -1560196970889066431}
+  - component: {fileID: -4188046825643499977}
   m_Layer: 9
   m_Name: PillBottleKeyItem
   m_TagString: KeyItem
@@ -103,6 +105,53 @@ MonoBehaviour:
   lerpTimeStamp: 0
   throwForce: 10000
   isCarried: 0
+--- !u!114 &-1560196970889066431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692072400724826194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512a2da8fc0eec842abe689ca3ff57f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupAndThrow
+  cam: {fileID: 0}
+  playerInteract: {fileID: 0}
+  distanceFromCamera: 1.1
+  lerpTime: 0.2
+  lerpTimeStamp: 0
+  throwForce: 3000
+  ignoreLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  maxDistance: 0
+  pickupInHand: 0
+  pickupItem: {fileID: 173825923650048943, guid: 6055c109ca094264eb94c4fc10bcb837, type: 3}
+--- !u!114 &-4188046825643499977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692072400724826194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1717318a578d8944a887937f529e96a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseItem
+  distance: 0.3
+  movement: 0.25
+  rotSpeed: 5
+  useItem: {fileID: 0}
+  itemDrop: {fileID: 0}
+  itemHeldPos: {x: 0, y: 0, z: 0}
+  itemHeldRot: {x: 0, y: 0, z: 0, w: 0}
+  rotationAxis: {x: 0, y: 20, z: 30}
+  isSelected: 0
+  inInventory: 0
+  itemData: {fileID: 0}
 --- !u!1 &3513430870634804938
 GameObject:
   m_ObjectHideFlags: 0
