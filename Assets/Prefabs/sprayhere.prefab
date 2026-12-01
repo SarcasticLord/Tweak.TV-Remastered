@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6557478079711501472}
   - component: {fileID: 8422499565285493714}
   - component: {fileID: 2943294430800613207}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 8579613297512021438}
   - component: {fileID: 2074833553270648502}
   - component: {fileID: 6837649374158366095}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: sprayhere
   m_TagString: GrafittiWall
   m_Icon: {fileID: 0}
@@ -207,10 +207,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4352277bcd3d695499e269f2b1310b4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskEnder
-  taskMaster: {fileID: 0}
   isCollector: 0
   isPickup: 0
+  isTrash: 0
+  taskToBeEnded: {fileID: 0}
   pickupAndCarry: {fileID: 0}
   isGrafitti: 1
+  grafittiImage: {fileID: 2943294430800613207}
+  canGrafitti: 1
   grafittiChallenge: {fileID: 0}
   trackEnemyDeath: 0
