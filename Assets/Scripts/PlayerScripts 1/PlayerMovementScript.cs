@@ -52,6 +52,8 @@ public class PlayerMovementScript : MonoBehaviour
     public float coyoteTime = 0.3f;
 
     public float acceleration = 7.0f;
+
+    public AudioSource walking;
     
 
 
@@ -111,6 +113,15 @@ public class PlayerMovementScript : MonoBehaviour
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
         float speedOffset = 0.1f;
 
+        if(_currentState == PlayerState.RUN && !walking.isPlaying)
+        {
+            walking.Play();
+        }
+        else if (_currentState != PlayerState.RUN || !_isGrounded)
+        {
+            walking.Stop();
+        }
+
         //Player State Machine
         switch (_currentState)
         {
@@ -121,9 +132,11 @@ public class PlayerMovementScript : MonoBehaviour
                 //Switch to RUN state
                 if (_moveInput != Vector2.zero)
                     _currentState = PlayerState.RUN;
+                    
                 //Switch to SLIDE state
                 if (_slideInput == true)
                     _currentState = PlayerState.SLIDE;
+                    //stopaudio
 
                 break;
             case PlayerState.RUN:
