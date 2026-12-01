@@ -10,22 +10,16 @@ public class BeeSting : AttackHitbox
     {
         base.Start();
     }
-    protected override void OnTriggerStay(Collider other)
+    protected void OnTriggerEnter(Collider other)
     {
-        foreach (string tag in target)
+        if(other.CompareTag("Player"))
         {
-            if (other.gameObject.CompareTag(tag))
-            {
-                if(tag == "Player")
-                {
-                    Debug.Log("Poisoned!");
-                    playerStatusTracker = other.gameObject.GetComponent<PlayerStatusEffectTracker>();
-                    playerStatusTracker.AddToStatus(PlayerStatusEffectTracker.StatusEffect.POISONED, beeStingStrength);
-                }
-                //Debug.Log(other.tag.ToString() + " attacked. Decreasing views...");
-                Destroy(gameObject);
-            }
+            playerStatusTracker = other.gameObject.GetComponent<PlayerStatusEffectTracker>();
+            playerStatusTracker.AddToStatus(PlayerStatusEffectTracker.StatusEffect.POISONED, beeStingStrength);
+            Destroy(gameObject);
         }
+        //Debug.Log(other.tag.ToString() + " attacked. Decreasing views...");
+
         //For projectiles touching anything other than target tags
         if ((other.gameObject.layer.ToString() == "Ground") && groundDestroy)
         {
