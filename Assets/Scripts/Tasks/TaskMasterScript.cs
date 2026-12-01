@@ -128,6 +128,23 @@ public class TaskMasterScript : MonoBehaviour
             Debug.LogError("Description display NOT found!");
         }
 
+        if(level == "subway")
+        {
+            enemiesLeftAlive = 12;
+            grafittiSpots = 6;
+        }
+        else if (level == "asylum")
+        {
+            enemiesLeftAlive = 10;
+            objectsNeededForTask = 5;
+        }
+        else if (level == "Center")
+        {
+            enemiesLeftAlive = 15;
+            grafittiSpots = 10;
+            objectsNeededForTask = 8;
+        }
+
         objectsCollected=0;grafittiCompleted=0;enemiesKilled=0;
         SetTasks();
         RandomizeItemLocations();
@@ -166,6 +183,8 @@ public class TaskMasterScript : MonoBehaviour
             int coffeeIndex = UnityEngine.Random.Range(0, coffeeTaskLocation.Count);
             Transform coffeeLocationOfChoice = coffeeTaskLocation[coffeeIndex];
             Instantiate(coffeeTaskItem, coffeeLocationOfChoice.position, coffeeTaskItem.transform.rotation);
+
+            enemiesLeftAlive = 10;
         }
     }
 
