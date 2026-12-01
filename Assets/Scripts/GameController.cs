@@ -199,11 +199,11 @@ public class GameController : MonoBehaviour
         {
             case BaseEnemy.EnemyType.RAT:
                 IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.1f * easyEnemyMult);
-                easyEnemyMult = Mathf.Clamp(easyEnemyMult - 0.05f, 0, baseEasyEnemyMult);
+                easyEnemyMult = Mathf.Clamp(easyEnemyMult - 0.15f, 0, baseEasyEnemyMult);
                 break;
             case BaseEnemy.EnemyType.BEE:
                 IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.1f * midEnemyMult);
-                midEnemyMult = Mathf.Clamp(midEnemyMult - 0.05f, 0, midEnemyMult);
+                midEnemyMult = Mathf.Clamp(midEnemyMult - 0.20f, 0, midEnemyMult);
                 break;
             default:
                 Debug.LogError("Invalid enemy type" + killedEnemyType);
@@ -286,7 +286,10 @@ public class GameController : MonoBehaviour
         if (InGameUIController.gameTime <= 15) return;// 15 second grace period
 
         if (decreaseViewerRetention == 0)//Natural Viewer retention decrease rate
-            viewerRetention -= 0.02f;
+        {
+            float viewRetMult = viewerRetention > 0 ? Mathf.CeilToInt(viewerRetention) : 1;
+            viewerRetention -= 0.02f * viewRetMult;
+        }
         else
         {
             //Allow other scripts to choose a value to decrease view count by
