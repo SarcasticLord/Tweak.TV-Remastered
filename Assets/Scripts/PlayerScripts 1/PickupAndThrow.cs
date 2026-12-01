@@ -146,4 +146,8 @@ public class PickupAndThrow : MonoBehaviour
     {
         pickupInHand = isPickupInHand;
     }
+    public bool getPickupInHandStatus()
+    {
+        return pickupInHand;
+    }
 }
