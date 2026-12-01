@@ -25806,6 +25806,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4659549963087356824, guid: 4c6ba64daacaf48839cfc98ce3477a7f, type: 3}
   m_PrefabInstance: {fileID: 1448036552}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &279878880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 279878882}
+  - component: {fileID: 279878881}
+  m_Layer: 0
+  m_Name: TCManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &279878881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279878880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d48fdb32741344d9837a50b791d9ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelStarter
+--- !u!4 &279878882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279878880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 876.2575, y: 433.13895, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &283540961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29480,7 +29524,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3986589081787581087, guid: ec02e4d0ef8843c40b5c73445c5a3bb5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4092374624232527455, guid: ec02e4d0ef8843c40b5c73445c5a3bb5, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -32977,6 +33021,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 351846071}
   m_CullTransparentMesh: 1
+--- !u!114 &352717571 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6995368675044081879, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+  m_PrefabInstance: {fileID: 851702811}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2e61e40817526f45ac276392beebdfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrafittiChallenge
 --- !u!43 &352993854
 Mesh:
   m_ObjectHideFlags: 0
@@ -112156,9 +112211,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1998638971402628561, guid: 69a38606084d444b885149aeda6f969a, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6755305312439915345, guid: 69a38606084d444b885149aeda6f969a, type: 3}
       propertyPath: m_Name
       value: sprayhere
+      objectReference: {fileID: 0}
+    - target: {fileID: 6755305312439915345, guid: 69a38606084d444b885149aeda6f969a, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6774500639555501292, guid: 69a38606084d444b885149aeda6f969a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -112201,6 +112264,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6837649374158366095, guid: 69a38606084d444b885149aeda6f969a, type: 3}
+      propertyPath: isGrafitti
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6837649374158366095, guid: 69a38606084d444b885149aeda6f969a, type: 3}
       propertyPath: canGrafitti
       value: 1
       objectReference: {fileID: 0}
@@ -112208,6 +112275,10 @@ PrefabInstance:
       propertyPath: grafittiImage
       value: 
       objectReference: {fileID: 1285694272}
+    - target: {fileID: 6837649374158366095, guid: 69a38606084d444b885149aeda6f969a, type: 3}
+      propertyPath: grafittiChallenge
+      value: 
+      objectReference: {fileID: 352717571}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -184875,6 +184946,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 545082020}
+  - {fileID: 279878882}
   - {fileID: 1439668106}
   - {fileID: 1342969290}
   - {fileID: 1651245128}

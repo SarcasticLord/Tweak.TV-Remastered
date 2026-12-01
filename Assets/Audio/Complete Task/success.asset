@@ -10,16 +10,6 @@ AudioContainerElement:
   m_AudioClip: {fileID: 8300000, guid: ae22bf4cb3006b44daf2f5ca67902a18, type: 3}
   m_Volume: -15
   m_Enabled: 1
---- !u!1233149941 &-2249227632445267621
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: completeEcho_{-2249227632445267621}
-  m_AudioClip: {fileID: 8300000, guid: 65042ac46dfbd314999892f279a73bf9, type: 3}
-  m_Volume: -20
-  m_Enabled: 1
 --- !u!1233149941 &-1330330236209704177
 AudioContainerElement:
   m_ObjectHideFlags: 1
@@ -49,7 +39,6 @@ AudioRandomContainer:
   - {fileID: 8013063811059705190}
   - {fileID: -8753310475075403695}
   - {fileID: -1330330236209704177}
-  - {fileID: -2249227632445267621}
   m_AvoidRepeatingLast: 2
   m_PlaybackMode: 2
   m_TriggerMode: 0
