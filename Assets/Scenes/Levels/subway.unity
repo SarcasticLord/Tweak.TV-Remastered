@@ -352010,6 +352010,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7319580181614732525, guid: ec02e4d0ef8843c40b5c73445c5a3bb5, type: 3}
+      propertyPath: m_text
+      value: Tweak.tv/livestream/
+      objectReference: {fileID: 0}
     - target: {fileID: 7589495161030953222, guid: ec02e4d0ef8843c40b5c73445c5a3bb5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -433257,6 +433261,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bcf2ba170ab1b2a499ebbb1a6a172390, type: 2}
   endTask: {fileID: 0}
   exitSubwayTask: {fileID: 0}
+  exitCenterTask: {fileID: 0}
   exitAsylumTask: {fileID: 0}
   descDisplay: {fileID: 1733674185}
   objectsNeededForTask: 1
@@ -433267,6 +433272,7 @@ MonoBehaviour:
   grafittiCompleted: 0
   asylumTasks: []
   subwayTasks: []
+  centerTasks: []
   escapeTask: {fileID: 0}
   level: subway
   coffeeTaskItem: {fileID: 676110504836972351, guid: 05f1ade1529977b4f9003d69917bdc54, type: 3}

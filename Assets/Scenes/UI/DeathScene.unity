@@ -815,9 +815,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartingSoonUI
   asylumSelected: {fileID: 0}
   stationSelected: {fileID: 0}
+  demoSelected: {fileID: 0}
+  centerSelected: {fileID: 0}
   asylumScene: Asylum
   stationScene: LoadingScene
+  demoScene: Tutorial
+  centerScene: Center
   selectErr: {fileID: 0}
+  levelNotReady: {fileID: 0}
 --- !u!1 &633580330
 GameObject:
   m_ObjectHideFlags: 0
@@ -2510,7 +2515,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tweak.TV/tweakeroffline/
+  m_text: Tweak.tv/tweakeroffline/
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
