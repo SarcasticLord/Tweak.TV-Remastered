@@ -171,7 +171,7 @@ public class PlayerMovementScript : MonoBehaviour
                         else
                         {
                             playerSlideTime = 0f;
-                            GameController.instance.IncreaseViewerRetention(GameController.ViewerRetentionCategories.SHMOVEMENT, 0.05f);
+                            GameController.instance.IncreaseViewerRetention(GameController.ViewerRetentionCategories.SHMOVEMENT, 0.20f);
                         }
                         //Decrease slide speed as slide is held down
                         if (_currSlideSpeed > 0.0f)

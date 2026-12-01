@@ -45,7 +45,7 @@ public class TVSwitcher : MonoBehaviour
     {
         if(isBroken == false)
         {
-            GameController.instance.IncreaseViewerRetention(GameController.ViewerRetentionCategories.VANDALISM, 0.01f);
+            GameController.instance.IncreaseViewerRetention(GameController.ViewerRetentionCategories.VANDALISM, 0.1f);
         }
         isBroken = true;
         screen.material.mainTexture = brokenImage;
