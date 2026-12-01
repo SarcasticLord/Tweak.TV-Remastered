@@ -9,11 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9038538355800849634}
-  - component: {fileID: 5685523260408550478}
   - component: {fileID: 4432147884274760698}
   - component: {fileID: 6659076439772797018}
-  - component: {fileID: -1560196970889066431}
-  - component: {fileID: -4188046825643499977}
+  - component: {fileID: 7202222667878114625}
+  - component: {fileID: 8553014805222716014}
   m_Layer: 9
   m_Name: PillBottleKeyItem
   m_TagString: KeyItem
@@ -37,27 +36,6 @@ Transform:
   - {fileID: 1817810716352345090}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5685523260408550478
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 692072400724826194}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.06, y: 0.05, z: 0.31}
-  m_Center: {x: 0.000037013215, y: -0.00005565999, z: -0.08732895}
 --- !u!54 &4432147884274760698
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -105,7 +83,7 @@ MonoBehaviour:
   lerpTimeStamp: 0
   throwForce: 10000
   isCarried: 0
---- !u!114 &-1560196970889066431
+--- !u!114 &7202222667878114625
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -114,9 +92,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 692072400724826194}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 512a2da8fc0eec842abe689ca3ff57f5, type: 3}
+  m_Script: {fileID: 11500000, guid: 3d80df67903d755458c9d83f9c33b182, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickupAndThrow
+  m_EditorClassIdentifier: Assembly-CSharp::PillBottle
   cam: {fileID: 0}
   playerInteract: {fileID: 0}
   distanceFromCamera: 1.1
@@ -128,30 +106,32 @@ MonoBehaviour:
     m_Bits: 0
   maxDistance: 0
   pickupInHand: 0
-  pickupItem: {fileID: 173825923650048943, guid: 6055c109ca094264eb94c4fc10bcb837, type: 3}
---- !u!114 &-4188046825643499977
-MonoBehaviour:
+  pickupItem: {fileID: 0}
+  rotationAxis: {x: 0, y: 20, z: 0}
+  rotSpeed: 5
+--- !u!136 &8553014805222716014
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 692072400724826194}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1717318a578d8944a887937f529e96a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseItem
-  distance: 0.3
-  movement: 0.25
-  rotSpeed: 5
-  useItem: {fileID: 0}
-  itemDrop: {fileID: 0}
-  itemHeldPos: {x: 0, y: 0, z: 0}
-  itemHeldRot: {x: 0, y: 0, z: 0, w: 0}
-  rotationAxis: {x: 0, y: 20, z: 30}
-  isSelected: 0
-  inInventory: 0
-  itemData: {fileID: 0}
+  serializedVersion: 2
+  m_Radius: 0.03772402
+  m_Height: 0.14408772
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3513430870634804938
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 3513430870634804938}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.092}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

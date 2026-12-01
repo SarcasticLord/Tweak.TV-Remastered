@@ -216,9 +216,9 @@ public class GameController : MonoBehaviour
         if(currEnemyCount > 0)
         {
             currEnemyCount--;
-            enemiesKilled++;
-            OnEnemyKilled?.Invoke(lastEnemyKilled);
         }
+        enemiesKilled++;
+        OnEnemyKilled?.Invoke(lastEnemyKilled);
     }
 
     public void ChangeViews()

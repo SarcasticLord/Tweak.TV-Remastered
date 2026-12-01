@@ -117,7 +117,7 @@ public class SpiderManager : BaseEnemy
             }
             else
             {
-                Debug.Log("Death");
+                Debug.Log("Spider Death");
                 currentState = EnemyState.Death;
             }
         }

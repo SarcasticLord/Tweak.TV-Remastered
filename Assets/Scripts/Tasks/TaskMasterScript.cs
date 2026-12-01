@@ -296,8 +296,10 @@ public class TaskMasterScript : MonoBehaviour
             case BaseEnemy.EnemyType.SPIDER:
                 enemiesKilled++;
                 SetTasks();
+                Debug.Log("Spider killed for the tutorial task");
                 if (enemiesKilled >= enemiesLeftAlive && level == "Tutorial")
                 {
+                    Debug.Log("Capri blow up task 15");
                     EndTask(15);
                 }
                 break;

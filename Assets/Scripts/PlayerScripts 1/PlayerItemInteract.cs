@@ -142,6 +142,7 @@ public class PlayerItemInteract : MonoBehaviour
                 Cursor.visible = true;
                 if(level == "Tutorial")
                 {
+                    Debug.Log("From PlayerItemInteract: Exitting level!");
                     GameController.instance.StopGame();
                     GameController.instance.viewCount = 10; // always get one subsciver to unlock the other level
                     SceneManager.LoadScene(summaryStatsScene);

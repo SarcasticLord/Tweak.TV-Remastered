@@ -77,7 +77,12 @@ public class TaskEnder : MonoBehaviour
                 TaskMasterScript.instance.EndTask(2);
             }
             // TaskID 4: Collect the object, update progress, and destroy the item in the world
-            TaskMasterScript.instance.CollectObject();
+            else
+            {
+                TaskMasterScript.instance.CollectObject();
+            }
+            PickupAndThrow pickupAndThrowScript = GameObject.FindGameObjectWithTag("Player").GetComponent<PickupAndThrow>();
+            pickupAndThrowScript.ChangePickupInHand(false);
             Destroy(other.gameObject);
             
         }
