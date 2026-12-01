@@ -14,6 +14,7 @@ public class TaskMasterScript : MonoBehaviour
     public TaskTemplate exitSubwayTask;
     public TaskTemplate exitCenterTask;
     public TaskTemplate exitAsylumTask; 
+    public TaskTemplate exitTutorialTask; 
     public TextMeshProUGUI descDisplay; //The description of the current task
     // public ViewTracker viewTracker; //The viewtracker
     public int objectsNeededForTask; //How many objects are needed to complete the collection task
@@ -25,6 +26,7 @@ public class TaskMasterScript : MonoBehaviour
     public TaskTemplate[] asylumTasks;
     public TaskTemplate[] subwayTasks;
     public TaskTemplate[] centerTasks;
+    public TaskTemplate[] tutorialTasks;
     public TaskTemplate escapeTask;
     public string level;
     public GameObject coffeeTaskItem;
@@ -99,6 +101,10 @@ public class TaskMasterScript : MonoBehaviour
     {
         availableTasks.AddRange(centerTasks);
     }
+    public void ApplyTutorialTasks()
+    {
+        availableTasks.AddRange(tutorialTasks);
+    }
     public void Awake()
     {
         //Singleton design patttern
@@ -128,7 +134,7 @@ public class TaskMasterScript : MonoBehaviour
             Debug.LogError("Description display NOT found!");
         }
 
-        if(level == "subway")
+        if(level == "subway") // these are the new actual spot to change the required amounts for each of the levels
         {
             enemiesLeftAlive = 12;
             grafittiSpots = 6;
@@ -138,7 +144,7 @@ public class TaskMasterScript : MonoBehaviour
             enemiesLeftAlive = 10;
             objectsNeededForTask = 5;
         }
-        else if (level == "Center")
+        else if (level == "Center") // change them as you see fit
         {
             enemiesLeftAlive = 15;
             grafittiSpots = 10;
@@ -233,6 +239,10 @@ public class TaskMasterScript : MonoBehaviour
             else if(level == "Center")
             {
                 AddTask(exitCenterTask);
+            }
+            else if(level == "Tutorial")
+            {
+                AddTask(exitTutorialTask);
             }
         }
         // viewTracker.baseOffset+=endedTask.TaskViewGain;

@@ -140,8 +140,14 @@ public class PlayerItemInteract : MonoBehaviour
 
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
+                if(level == "Tutorial")
+                {
+                    GameController.instance.StopGame();
+                    GameController.instance.viewCount = 10; // always get one subsciver to unlock the other level
+                    SceneManager.LoadScene(summaryStatsScene);
+                }
 
-                if(level == "asylum" || level == "Center" || level == "Tutorial")
+                else if(level == "asylum" || level == "Center")
                 {
                     GameController.instance.StopGame();
                     SceneManager.LoadScene(summaryStatsScene);
