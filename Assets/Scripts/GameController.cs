@@ -198,12 +198,16 @@ public class GameController : MonoBehaviour
         switch(killedEnemyType)
         {
             case BaseEnemy.EnemyType.RAT:
-                IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.1f * easyEnemyMult);
-                easyEnemyMult = Mathf.Clamp(easyEnemyMult - 0.15f, 0, baseEasyEnemyMult);
+                IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.2f * easyEnemyMult);
+                easyEnemyMult = Mathf.Clamp(easyEnemyMult - 0.05f, 0, baseEasyEnemyMult);
                 break;
             case BaseEnemy.EnemyType.BEE:
-                IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.1f * midEnemyMult);
-                midEnemyMult = Mathf.Clamp(midEnemyMult - 0.20f, 0, midEnemyMult);
+                IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE,0.3f * midEnemyMult);
+                midEnemyMult = Mathf.Clamp(midEnemyMult - 0.05f, 0, baseMidEnemyMult);
+                break;
+            case BaseEnemy.EnemyType.SPIDER:
+                IncreaseViewerRetention(ViewerRetentionCategories.VIOLENCE, 0.4f * midEnemyMult);
+                midEnemyMult = Mathf.Clamp(midEnemyMult - 0.05f, 0, baseMidEnemyMult);
                 break;
             default:
                 Debug.LogError("Invalid enemy type" + killedEnemyType);
