@@ -165,8 +165,8 @@ public class TaskMasterScript : MonoBehaviour
 
         if(level == "subway") // these are the new actual spot to change the required amounts for each of the levels
         {
-            enemiesLeftAlive = 12;
-            grafittiSpots = 6;
+            enemiesLeftAlive = 10;
+            grafittiSpots = 5;
         }
         else if (level == "asylum")
         {
@@ -175,8 +175,8 @@ public class TaskMasterScript : MonoBehaviour
         }
         else if (level == "Center") // change them as you see fit
         {
-            enemiesLeftAlive = 15;
-            grafittiSpots = 10;
+            enemiesLeftAlive = 12;
+            grafittiSpots = 8;
             objectsNeededForTask = 8;
         }
         else if (level == "Tutorial") // change them as you see fit
