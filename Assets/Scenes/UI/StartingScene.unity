@@ -1125,12 +1125,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 5a4334e1d7c9244258402b40768974d9, type: 2}
     - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: exitTutorialTask
+      value: 
+      objectReference: {fileID: 11400000, guid: 6bd7fc8707a56415ab81422e55a19a62, type: 2}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
       propertyPath: centerTasks.Array.size
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
       propertyPath: successSounds.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: tutorialTasks.Array.size
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
       propertyPath: 'asylumTasks.Array.data[4]'
@@ -1160,6 +1168,22 @@ PrefabInstance:
       propertyPath: 'subwayTasks.Array.data[4]'
       value: 
       objectReference: {fileID: 11400000, guid: b6a13c29f6dc9304394754be7d0fbdb6, type: 2}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: 'tutorialTasks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: de98c0c6483f74772aba2a7772481b24, type: 2}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: 'tutorialTasks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 07bef903c50b9457798b75631da6b3d2, type: 2}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: 'tutorialTasks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 27886c52d1935458388b27ed01b89822, type: 2}
+    - target: {fileID: 3508133229675528306, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
+      propertyPath: 'tutorialTasks.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6ef7f74233fdb456bacf355837354309, type: 2}
     - target: {fileID: 4008904457459589126, guid: 20f106471a2a6f941ad407a4d0be2382, type: 3}
       propertyPath: moreBearTraps
       value: 0

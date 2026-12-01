@@ -56,14 +56,14 @@ public class StartingSoonUI : MonoBehaviour
     public void SelectDemo()
     {
         lastScene = "Tutorial";
-        //TaskMasterScript.instance.level="Tutorial";
+        TaskMasterScript.instance.level="Tutorial";
         asylumSelected.SetActive(false);
         stationSelected.SetActive(false);
         demoSelected.SetActive(true);
         centerSelected.SetActive(false);
         selectedLevel = demoScene;
-        //TaskMasterScript.instance.EndAllTasks();
-        //TaskMasterScript.instance.ApplySubwayTasks();
+        TaskMasterScript.instance.EndAllTasks();
+        TaskMasterScript.instance.ApplyTutorialTasks();
     }
 
     public void SelectCenter()

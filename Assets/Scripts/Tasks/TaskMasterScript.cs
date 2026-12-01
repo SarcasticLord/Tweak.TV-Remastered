@@ -61,6 +61,8 @@ public class TaskMasterScript : MonoBehaviour
             if(task.TaskID==4){descDisplay.text+="\nTrash Collected: "+objectsCollected+" / "+objectsNeededForTask;}
             if(task.TaskID==5){descDisplay.text+="\nRats Killed: "+enemiesKilled+" / "+enemiesLeftAlive;}
             if(task.TaskID==3){descDisplay.text+="\nGrafitti Spots Completed: "+grafittiCompleted+" / "+grafittiSpots;}
+            if(task.TaskID==15){descDisplay.text+="\nSpider Killed: "+enemiesKilled+" / 1";}
+
             descDisplay.text+="\n\n";
         }
         
@@ -149,6 +151,12 @@ public class TaskMasterScript : MonoBehaviour
             enemiesLeftAlive = 15;
             grafittiSpots = 10;
             objectsNeededForTask = 8;
+        }
+        else if (level == "Tutorial") // change them as you see fit
+        {
+            enemiesLeftAlive = 1;
+            grafittiSpots = 1;
+            objectsNeededForTask = 1;
         }
 
         objectsCollected=0;grafittiCompleted=0;enemiesKilled=0;
@@ -284,6 +292,14 @@ public class TaskMasterScript : MonoBehaviour
                 break;
             case BaseEnemy.EnemyType.BEE:
                 Debug.Log("Bee killed, we currently have no tasks related to them so uhhh, yeah");
+                break;
+            case BaseEnemy.EnemyType.SPIDER:
+                enemiesKilled++;
+                SetTasks();
+                if (enemiesKilled >= enemiesLeftAlive && level == "Tutorial")
+                {
+                    EndTask(15);
+                }
                 break;
             default:
                 Debug.LogError("Invalid enemy type: " + enemyKilled);
