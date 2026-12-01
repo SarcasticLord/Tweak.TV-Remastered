@@ -133,6 +133,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -6733177361254619370, guid: 52ee0cf5f8ff049aa90a6ffa594503ab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8110528708855631290}
+    - targetCorrespondingSourceObject: {fileID: -6733177361254619370, guid: 52ee0cf5f8ff049aa90a6ffa594503ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3955759323045065517}
     - targetCorrespondingSourceObject: {fileID: 8700725330082129686, guid: 52ee0cf5f8ff049aa90a6ffa594503ab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6977741823181883551}
@@ -255,13 +258,35 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8691780276856062721, guid: 52ee0cf5f8ff049aa90a6ffa594503ab, type: 3}
+--- !u!114 &3955759323045065517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7326872401953399653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4352277bcd3d695499e269f2b1310b4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskEnder
+  isCollector: 1
+  isPickup: 0
+  isTrash: 0
+  taskToBeEnded: {fileID: 11400000, guid: 2a2fabecc86593346873c23cd24c8a60, type: 2}
+  pickupAndCarry: {fileID: 0}
+  isGrafitti: 0
+  grafittiImage: {fileID: 0}
+  canGrafitti: 0
+  grafittiChallenge: {fileID: 0}
+  trackEnemyDeath: 0
 --- !u!1 &8473978880388483699 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5568371526223589888, guid: 52ee0cf5f8ff049aa90a6ffa594503ab, type: 3}
