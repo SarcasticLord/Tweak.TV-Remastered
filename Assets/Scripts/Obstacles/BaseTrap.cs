@@ -40,4 +40,9 @@ public class BaseTrap : MonoBehaviour
         yield return new WaitForSeconds(duration);
         player.GetComponent<CharacterController>().enabled = true;
     }
+
+    protected void FreePlayerEarly()
+    {
+        player.GetComponent<CharacterController>().enabled = true;
+    }
 }

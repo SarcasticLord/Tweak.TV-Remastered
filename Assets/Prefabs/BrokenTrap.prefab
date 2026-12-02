@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 910117492281049271}
   - component: {fileID: 8938230773852049658}
   - component: {fileID: 3770643898823538464}
-  - component: {fileID: 3124630320423333636}
   - component: {fileID: 3377789100822692051}
   - component: {fileID: 4395893921118479580}
   - component: {fileID: -2799965660713802790}
@@ -119,30 +118,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3124630320423333636
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1988639602174545962}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4ea4e3fe45cf274280e9eb45afc75cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  duration: 5
-  timer: 0
-  effect: {fileID: 0}
-  player: {fileID: 5793440834577206791, guid: ec02e4d0ef8843c40b5c73445c5a3bb5, type: 3}
-  closedTrap: {fileID: 6157334120660741159, guid: 506ab5676d41c8940b1ff89f84b190aa, type: 3}
-  trapEffect: {fileID: 0}
-  brokenObject: {fileID: 0}
 --- !u!65 &3377789100822692051
 BoxCollider:
   m_ObjectHideFlags: 0

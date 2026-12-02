@@ -6,13 +6,14 @@ public class BearTrap : BaseTrap
 {
     public GameObject closedTrap;
     public GameObject trapEffect; 
-
+    private bool isBroken;
     private PlayerStatusEffects _effects;
     private PlayerStatusEffectTracker _playerStatus;
 
     private bool spawnedClosedTrap = false;
     public GameObject brokenObject;
     AudioSource audioSource;
+    protected GameObject trap;
 
 
 
@@ -30,7 +31,7 @@ public class BearTrap : BaseTrap
                 StartCoroutine(TrapPlayer());
                 _playerStatus.AddToStatus(PlayerStatusEffectTracker.StatusEffect.TRAPPED, 100f);
                 _effects.trappedEffect = trapEffect;
-                GameObject trap = Instantiate(closedTrap, gameObject.transform.position, gameObject.transform.rotation);
+                trap = Instantiate(closedTrap, gameObject.transform.position, gameObject.transform.rotation);
                 GameController.instance.DecreaseViewerRetention(1f);
                 spawnedClosedTrap = true;
                 Destroy(trap, duration + 1f);
@@ -40,9 +41,25 @@ public class BearTrap : BaseTrap
         }
         if (col.CompareTag("PlayerHitbox"))
         {
-            Instantiate(brokenObject, transform.position, transform.rotation);
-            Destroy(gameObject);
+            
+            BreakBearTrap();
         }
+    }
+
+    void BreakBearTrap()
+    {
+        if(isBroken){return;}
+        isBroken=true;
+        if (trapActive)
+        {
+            FreePlayerEarly();
+            Destroy(trap);
+        }
+        GameObject brokenTrap = Instantiate(brokenObject, transform.position, transform.rotation);
+        
+        Destroy(brokenTrap, 3f);
+        Destroy(gameObject);
+
     }
 
     protected override void FixedUpdate()
