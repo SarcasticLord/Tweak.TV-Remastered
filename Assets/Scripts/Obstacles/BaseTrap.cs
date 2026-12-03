@@ -13,7 +13,10 @@ public class BaseTrap : MonoBehaviour
 
     [SerializeField] protected GameObject player;
 
-
+    protected virtual IEnumerator ProtectFromBatMomentarily()
+    {
+        return null;
+    }
     protected virtual void OnTriggerEnter(Collider col)
     {
         if (col.CompareTag("Player"))
