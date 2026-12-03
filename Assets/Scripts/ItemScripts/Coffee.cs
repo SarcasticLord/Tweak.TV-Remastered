@@ -10,7 +10,7 @@ public class Coffee : BaseItem
     // public Vector3 drinkingPos;
     // private PlayerStatusEffects statusEffects;
     // public float duration = 15f;
-    public int uses = 3;
+    private int uses;
     // public bool isCaffeinated = false; TODO: move to status effect tracker
     // public CinemachineCamera cam;
     // public float storedFOV;
@@ -21,8 +21,7 @@ public class Coffee : BaseItem
     {
         base.Start();
         tracker = inventory.GetComponentInChildren<PlayerStatusEffectTracker>();
-        // cam = inventory.GetComponentInChildren<CinemachineCamera>();
-        // storedFOV = cam.Lens.FieldOfView;
+        uses = itemData.uses;
     }
 
     protected override void FixedUpdate()
@@ -47,15 +46,4 @@ public class Coffee : BaseItem
             
         }
     }
-    // protected virtual IEnumerator Caffeinated()
-    // {
-    //     // statusEffects.OnCanDash(); //Speed player up
-    //     // cam.Lens.FieldOfView = caffeinatedFOV; 
-    //     Debug.Log("can dash");
-    //     yield return new WaitForSeconds(duration);
-    //     Debug.Log("no can dash");
-    //     cam.Lens.FieldOfView = storedFOV;
-    //     statusEffects.OnRemoveCanDash(); //Slow player down
-    //     isCaffeinated = false;
-    // }
 }

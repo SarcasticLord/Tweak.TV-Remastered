@@ -353,7 +353,8 @@ public class BaseEnemy : MonoBehaviour
         agent.velocity = Vector3.zero;
         isDead = true;
         enemySounds.Stop();
-        GameController.instance.decreaseCurrEnemyCount(enemyType);
+        if (GameController.instance != null)
+            GameController.instance.decreaseCurrEnemyCount(enemyType);
         if (blood)
             blood.SetActive(true);
         if (animator != null)
