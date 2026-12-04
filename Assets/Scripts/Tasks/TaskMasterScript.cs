@@ -240,6 +240,19 @@ public class TaskMasterScript : MonoBehaviour
     {
         audioSource.Play();
     }
+
+    public void ActivateTask(TaskTemplate task)
+    {
+        if (task == null)
+            return;
+        
+        if(availableTasks.Contains(task))
+            return;
+
+        availableTasks.Add(task);
+        SetTasks();
+        
+    }
     
 
     // Update is called once per frame
