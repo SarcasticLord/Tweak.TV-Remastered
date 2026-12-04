@@ -9446,6 +9446,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 027baac5001b8a04185cb39e82a4f5cf, type: 3}
+--- !u!1 &107213574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 107213577}
+  - component: {fileID: 107213576}
+  - component: {fileID: 107213575}
+  m_Layer: 0
+  m_Name: Pill Task Switcher
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &107213575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107213574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f11e09da241649c0ac63897e5c7792d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskSwitcher
+  taskToRemove: {fileID: 11400000, guid: d6eb7750282934a5989df6a30f6c1ff6, type: 2}
+  taskToActivate: {fileID: 11400000, guid: 54f4405b0c262314998117ffc98ed7e8, type: 2}
+--- !u!65 &107213576
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107213574}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.891075, y: 6.328231, z: 16.490372}
+  m_Center: {x: -0.8734474, y: 2.6641154, z: 10.711014}
+--- !u!4 &107213577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107213574}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -84.91, y: 1.186, z: -72.42}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &109391911
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124334,7 +124402,7 @@ GameObject:
   - component: {fileID: 1000827253}
   - component: {fileID: 1000827251}
   m_Layer: 0
-  m_Name: Task Switcher
+  m_Name: Trash Task Switcher
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124352,8 +124420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f11e09da241649c0ac63897e5c7792d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskSwitcher
-  taskToActivate: {fileID: 11400000, guid: 2a2fabecc86593346873c23cd24c8a60, type: 2}
   taskToRemove: {fileID: 11400000, guid: e73b7010c553d4fa79bb1a040c4d82a3, type: 2}
+  taskToActivate: {fileID: 11400000, guid: 2a2fabecc86593346873c23cd24c8a60, type: 2}
 --- !u!65 &1000827253
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -135197,7 +135265,7 @@ Transform:
   m_GameObject: {fileID: 1123370689}
   serializedVersion: 2
   m_LocalRotation: {x: -0.70566684, y: 0.045103677, z: -0.045103688, w: 0.70566684}
-  m_LocalPosition: {x: -92.676, y: 4.275, z: 39.609}
+  m_LocalPosition: {x: -92.676, y: 4.275, z: 39.56}
   m_LocalScale: {x: 222.13402, y: 4.14807, z: 129.8969}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -148335,7 +148403,7 @@ Transform:
   m_GameObject: {fileID: 1294614063}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -98.4, y: 4.35, z: 39.609}
+  m_LocalPosition: {x: -98.4, y: 4.35, z: 39.56}
   m_LocalScale: {x: 222.13402, y: 4.14807, z: 129.8969}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -161794,7 +161862,7 @@ Transform:
   m_GameObject: {fileID: 1377416884}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -53.1, y: 1.2, z: 149.8}
+  m_LocalPosition: {x: -53.1, y: 1.2, z: 6.2}
   m_LocalScale: {x: 154.3804, y: 0.28008, z: 146.32317}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -340196,7 +340264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7094495504224116200, guid: 9f7ccc5376cb2429e97935ea7587365d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 39.609
+      value: 39.56
       objectReference: {fileID: 0}
     - target: {fileID: 7094495504224116200, guid: 9f7ccc5376cb2429e97935ea7587365d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -395720,3 +395788,4 @@ SceneRoots:
   - {fileID: 1784138675}
   - {fileID: 1342874887}
   - {fileID: 1000827254}
+  - {fileID: 107213577}

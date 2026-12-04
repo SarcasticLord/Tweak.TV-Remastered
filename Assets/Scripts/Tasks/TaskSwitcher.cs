@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class TaskSwitcher : MonoBehaviour
 {
-
-    public TaskTemplate taskToActivate;
     public TaskTemplate taskToRemove;
+    public TaskTemplate taskToActivate;
+
 
     private void OnTriggerEnter(Collider other)
     {
