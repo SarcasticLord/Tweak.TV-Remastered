@@ -43626,6 +43626,10 @@ PrefabInstance:
       propertyPath: itemHeldRot.z
       value: -0.15035293
       objectReference: {fileID: 0}
+    - target: {fileID: 2406922339168304423, guid: f80db34234a324536b46c002ee6244f7, type: 3}
+      propertyPath: rotationAxis.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3109023365513270658, guid: f80db34234a324536b46c002ee6244f7, type: 3}
       propertyPath: m_Name
       value: trainTicket
@@ -410790,6 +410794,7 @@ MonoBehaviour:
   exitTrain: {fileID: 324156042}
   exitDoor: {fileID: 0}
   exitWall: {fileID: 0}
+  exitFloor: {fileID: 0}
   exitTutorialText: {fileID: 0}
 --- !u!114 &2018870234
 MonoBehaviour:

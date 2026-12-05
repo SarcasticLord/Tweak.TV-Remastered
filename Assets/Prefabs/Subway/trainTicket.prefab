@@ -1120,27 +1120,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8560659
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0000013266633
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.5168666
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.000000800998
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 62.245
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e26ff6f3cd1f44d4b35358203767d8b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1219,9 +1219,12 @@ MonoBehaviour:
   itemDrop: {fileID: 1638341257386738786, guid: 6055c109ca094264eb94c4fc10bcb837, type: 3}
   itemHeldPos: {x: 0, y: 0, z: 0}
   itemHeldRot: {x: 0, y: 0, z: 0, w: 0}
+  rotationAxis: {x: -90, y: 0, z: -90}
   isSelected: 0
-  toggleTicketUI: 0
+  inInventory: 0
+  itemData: {fileID: 0}
   TicketUI: {fileID: 0}
+  hasTicket: 0
 --- !u!65 &8227387602626160303
 BoxCollider:
   m_ObjectHideFlags: 0
