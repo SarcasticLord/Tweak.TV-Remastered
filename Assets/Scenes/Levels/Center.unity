@@ -14703,6 +14703,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+      propertyPath: light
+      value: 
+      objectReference: {fileID: 1980329824}
+    - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+      propertyPath: glowing
+      value: 
+      objectReference: {fileID: 451639739}
     - target: {fileID: 8028566869073365938, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -52972,6 +52980,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!23 &451639739 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 380338059105615696, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+  m_PrefabInstance: {fileID: 115745438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &456324163 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fc7eb0a58da413c47a0a052272ba3d91, type: 3}
@@ -53745,6 +53758,14 @@ PrefabInstance:
     - target: {fileID: 4038692145310445739, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+      propertyPath: light
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+      propertyPath: glowing
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8028566869073365938, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -100827,7 +100848,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 109
   m_IsActive: 1
 --- !u!64 &864053296
 MeshCollider:
@@ -197825,8 +197846,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 5.5462637, z: 1.0000002}
-  m_Center: {x: 0.00000072407624, y: 2.2731311, z: 3.4438425e-21}
+  m_Size: {x: 1.0000002, y: 1.0198607, z: 1.0000002}
+  m_Center: {x: 0.0000007240765, y: 0.009928622, z: -1.6055729e-15}
 --- !u!1001 &1721154721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -227585,6 +227606,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!108 &1980329824 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 2874602428305720410, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+  m_PrefabInstance: {fileID: 115745438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1981836758
 Mesh:
   m_ObjectHideFlags: 0
