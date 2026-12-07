@@ -8528,6 +8528,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5990697512163310505, guid: b026b05b53ab249a6b67b27264c104a2, type: 3}
   m_PrefabInstance: {fileID: 1034645197}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &82739637 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 380338059105615696, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+  m_PrefabInstance: {fileID: 472612422}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &83585312 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5990697512163310505, guid: b026b05b53ab249a6b67b27264c104a2, type: 3}
@@ -13400,7 +13405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stettman Rd
+  m_text: San Jose Pike
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
@@ -20548,7 +20553,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stettman Rd
+  m_text: San Jose Pike
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
@@ -53762,11 +53767,11 @@ PrefabInstance:
     - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: light
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2041369813}
     - target: {fileID: 7897886036466404553, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: glowing
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82739637}
     - target: {fileID: 8028566869073365938, guid: b6da358d2bd974309977cf73d0223648, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -74214,7 +74219,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stettman Rd
+  m_text: San Jose Pike
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
@@ -83121,7 +83126,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stettman Rd
+  m_text: San Jose Pike
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
@@ -228561,7 +228566,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stettman Rd
+  m_text: San Jose Pike
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
@@ -232991,6 +232996,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!108 &2041369813 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 2874602428305720410, guid: b6da358d2bd974309977cf73d0223648, type: 3}
+  m_PrefabInstance: {fileID: 472612422}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2043462063
 GameObject:
   m_ObjectHideFlags: 0
