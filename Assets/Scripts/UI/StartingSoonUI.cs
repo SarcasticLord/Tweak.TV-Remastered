@@ -23,6 +23,9 @@ public class StartingSoonUI : MonoBehaviour
 
     private string selectedLevel = "";
 
+    public TMP_InputField usernameInput;
+    public Button saveUsernameButton;
+
     public GameObject selectErr;
     public GameObject levelNotReady;
     
@@ -117,5 +120,16 @@ public class StartingSoonUI : MonoBehaviour
             Debug.Log("loading last scene");
         } // after you die it opens the last scene
         SceneManager.LoadScene(lastScene);
+    }
+
+    private void Start()
+    {
+        saveUsernameButton.onClick.AddListener(SaveUsername);
+    }
+
+    public void SaveUsername()
+    {
+        UsernameInput.Instance.inputField = usernameInput;
+        UsernameInput.Instance.SaveInput();
     }
 }
