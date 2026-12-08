@@ -13,6 +13,8 @@ public class SummaryUI : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
         enemiesKilledTxt.text = " " + GameController.enemiesKilled.ToString();
         maxViewersTxt.text = " " + GameController.maxViewership.ToString();
