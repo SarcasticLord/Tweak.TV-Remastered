@@ -7,6 +7,7 @@ public class ExitManager : MonoBehaviour
     public GameObject exitTrain;
     public Animator exitDoor;
     public GameObject exitWall;
+    public GameObject exitFloor;
     public TextMeshPro exitTutorialText;
 
 
@@ -31,6 +32,10 @@ public class ExitManager : MonoBehaviour
         {
             exitWall.SetActive(true);
         }
+        if (exitFloor)
+        {
+            exitWall.SetActive(false);
+        }
     }
 
     public void SpawnExit()
@@ -43,6 +48,10 @@ public class ExitManager : MonoBehaviour
         {
             exitWall.SetActive(false);//Hide exit wall
             exitTutorialText.text = "Do Not disappoint us.\nNow go farm engagement";
+        }
+        if (exitFloor)
+        {
+            exitWall.SetActive(true);
         }
     }
 

@@ -14,6 +14,20 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-7319153768403491861
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 9cbd96fa6b5534db299023ca6ee9398a
+  m_EffectName: Attenuation
+  m_MixLevel: 389acf3b9ebf24d98b556040579188ea
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -41,6 +55,7 @@ AudioMixerController:
     - f4d4bf5b3b44b47f2b73afa2fb545f38
     - 91386eb7b266c4f4ba5c3151dc7b7925
     - c4d776facc1cd45eb89752063f14fb55
+    - c6735b2ad9ef74b779d86b3ba0e89cc8
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -56,6 +71,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: 8150021440889059292}
   - {fileID: 4022551858001529610}
+  - {fileID: 4441687444670391699}
   m_Volume: 027c9f420d7b543e682ca1af208b530b
   m_Pitch: ee1b310695a6b4f7fb93f22910670489
   m_Send: 00000000000000000000000000000000
@@ -89,9 +105,9 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: a434a9b62e8fb4c39b08ac20526a54e5
   m_FloatValues:
-    d80850d03b50d46088f74c515f568d6b: 0.22
+    d80850d03b50d46088f74c515f568d6b: 0.3
     027c9f420d7b543e682ca1af208b530b: 0
-    368add093185d4e69b1472a03f1bb385: 1
+    368add093185d4e69b1472a03f1bb385: 100
   m_TransitionOverrides: {}
 --- !u!244 &135127237465784297
 AudioMixerEffectController:
@@ -146,6 +162,25 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 890158644656877848}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &4441687444670391699
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Group
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: c6735b2ad9ef74b779d86b3ba0e89cc8
+  m_Children: []
+  m_Volume: e5d8e5a2a27e341398c9a7b8c267c31a
+  m_Pitch: d1f300413dccd4cbd93a6167a27f656a
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -7319153768403491861}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

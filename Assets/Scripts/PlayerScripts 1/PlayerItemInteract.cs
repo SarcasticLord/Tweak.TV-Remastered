@@ -138,8 +138,6 @@ public class PlayerItemInteract : MonoBehaviour
         {
             case "Exit":
 
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
                 if(level == "Tutorial")
                 {
                     Debug.Log("From PlayerItemInteract: Exitting level!");
@@ -191,8 +189,6 @@ public class PlayerItemInteract : MonoBehaviour
     void OnTriggerExit(Collider other)
     {
         ticketWarning.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     //void OnInteract(InputValue value)

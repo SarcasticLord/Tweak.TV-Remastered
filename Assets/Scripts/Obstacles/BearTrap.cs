@@ -6,7 +6,7 @@ public class BearTrap : BaseTrap
 {
     public GameObject closedTrap;
     public GameObject trapEffect; 
-    private bool isBroken;
+    protected bool isBroken;
     private PlayerStatusEffects _effects;
     private PlayerStatusEffectTracker _playerStatus;
 
@@ -46,18 +46,15 @@ public class BearTrap : BaseTrap
         }
     }
 
-    void BreakBearTrap()
+    protected virtual void BreakBearTrap()
     {
         if(isBroken){return;}
+        if (trapActive){return;}
         isBroken=true;
-        if (trapActive)
-        {
-            FreePlayerEarly();
-            Destroy(trap);
-        }
+        
         GameObject brokenTrap = Instantiate(brokenObject, transform.position, transform.rotation);
         
-        Destroy(brokenTrap, 3f);
+        
         Destroy(gameObject);
 
     }
