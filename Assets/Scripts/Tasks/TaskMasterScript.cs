@@ -124,22 +124,26 @@ public class TaskMasterScript : MonoBehaviour
     public void StartTaskMasterScript()
     {
         
-            availableTasks.Clear();
+            EndAllTasks();
             switch (level)
             {
                 case "asylum":
+                    
                     ApplyAsylumTasks();
                     break;
 
                 case "Tutorial":
+                    
                     ApplyTutorialTasks();
                     break;
 
                 case "Center":
+                    
                     ApplyCityTasks();
                     break;
 
                 case "subway":
+                    
                     ApplySubwayTasks();
                     break;
 
