@@ -2,8 +2,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
-
+using System;
+using System.Collections;
+using UnityEngine.SceneManagement;
 public class GrafittiChallenge : MonoBehaviour
 {
     
@@ -54,20 +55,7 @@ public class GrafittiChallenge : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
     
-    public void StartGrafittiChallenge()
-    {
-        mainCanvas = GameObject.FindGameObjectWithTag("hotbar");
-        player = GameObject.FindGameObjectWithTag("Player");
-        pInput = player.GetComponent<PlayerInput>();
-        inputImages = GameObject.FindGameObjectsWithTag("Arrows");
-        System.Array.Sort(inputImages, (a, b) => a.name.CompareTo(b.name));
-        
-        for (int i = 0; i < 5; i++)
-        {
-            if(inputImages.Length==0){break;}
-            inputImages[i].SetActive(false); //Disable images until needed
-        }
-    }
+    
     [ContextMenu(nameof(Activate))]
     public void Activate()
     {
@@ -83,12 +71,87 @@ public class GrafittiChallenge : MonoBehaviour
         GrafittiControllerAttach();
     }
     
+    
 
+    
+
+    private int _setupGeneration;
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Re-run setup once the new scene has finished loading
+        StartGrafittiChallenge();
+    }
+
+    public void StartGrafittiChallenge()
+    {
+        _setupGeneration++;
+        StopCoroutine(nameof(SetupGrafittiChallenge));
+        StartCoroutine(SetupGrafittiChallenge(_setupGeneration));
+    }
+
+    IEnumerator SetupGrafittiChallenge(int generation)
+    {
+        const float timeoutSeconds = 10f;
+        float elapsed = 0f;
+
+        while (generation == _setupGeneration && elapsed < timeoutSeconds)
+        {
+            GameObject foundHotbar = GameObject.FindGameObjectWithTag("hotbar");
+            GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
+            PlayerInput foundInput = foundPlayer != null ? foundPlayer.GetComponent<PlayerInput>() : null;
+            GameObject[] foundArrows = GameObject.FindGameObjectsWithTag("Arrows");
+
+            bool arrowsReady = foundArrows != null && foundArrows.Length >= 5;
+
+            if (foundHotbar != null && foundPlayer != null && foundInput != null && arrowsReady)
+            {
+                Array.Sort(foundArrows, (a, b) => string.CompareOrdinal(a.name, b.name));
+
+                mainCanvas = foundHotbar;
+                player = foundPlayer;
+                pInput = foundInput;
+                inputImages = foundArrows;
+
+                for (int i = 0; i < inputImages.Length; i++)
+                {
+                    if (inputImages[i] != null)
+                    {
+                        inputImages[i].SetActive(false);
+                    }
+                }
+
+                yield break;
+            }
+
+            elapsed += 0.1f;
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        if (generation == _setupGeneration)
+        {
+            Debug.LogWarning(
+                $"SetupGrafittiChallenge timed out after {timeoutSeconds}s. " +
+                $"hotbar={mainCanvas != null}, player={player != null}, " +
+                $"pInput={pInput != null}, arrows={inputImages?.Length ?? 0}"
+            );
+        }
+    }
     void CreateCommandPattern() //Randomize pattern and display visuals for it
     {
         for (int i = 0; i < 5; i++)
         {
-            Direction direction = (Direction)Random.Range(0, 4);
+            Direction direction = (Direction)UnityEngine.Random.Range(0, 4);
             directionOrder[i] = direction;
             inputImages[i].transform.rotation = Quaternion.Euler(0, 0, ((int)direction)*90);
         }
@@ -189,7 +252,7 @@ public class GrafittiChallenge : MonoBehaviour
             minigameCursor++;
             if(minigameCursor==directionOrder.Length){Deactivate();}
             AudioSource audioSource = wallTaskEnder.GetComponent<AudioSource>();
-            audioSource.pitch=Random.Range(.8f, 1.2f);
+            audioSource.pitch=UnityEngine.Random.Range(.8f, 1.2f);
             audioSource.Play();
         }
         else
@@ -213,7 +276,7 @@ public class GrafittiChallenge : MonoBehaviour
         wallTaskEnder.canGrafitti=false;
         minigameCursor=0;
         PlayerControllerReattach();
-        grafittiResult.material = grafittiResultImages[Random.Range(0, grafittiResultImages.Length)];
+        grafittiResult.material = grafittiResultImages[UnityEngine.Random.Range(0, grafittiResultImages.Length)];
         
     }
 
