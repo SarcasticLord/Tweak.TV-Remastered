@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Splines;
 
 public class StreamSniperManager : BaseEnemy
 {
@@ -10,6 +11,8 @@ public class StreamSniperManager : BaseEnemy
     public float rotationSpeed = 100f;
 
     private bool isActive = false;
+    public AudioSource walking;
+
 
 
     protected override void Awake()
@@ -31,6 +34,7 @@ public class StreamSniperManager : BaseEnemy
 
     protected override void Start()
     {
+        
         Debug.Log("Has blood:" + (blood != null));
         stunTimer = 0f;
         attackTimer = 0f;
@@ -44,6 +48,7 @@ public class StreamSniperManager : BaseEnemy
     }
     protected override void Update()
     {
+        
         //if(rb.linearVelocity.magnitude > 15f) Death(); //Rat explodes when it reaches terminal velocity TODO: replace in the future probably
         if (isActive)
         {
@@ -59,7 +64,7 @@ public class StreamSniperManager : BaseEnemy
             attackTimer += Time.deltaTime;
             stunTimer += Time.deltaTime;
 
-
+            
 
             switch (currentState)
             {
@@ -84,6 +89,12 @@ public class StreamSniperManager : BaseEnemy
                     break;
             }
         }
+
+    }
+
+    void FixedUpdate()
+    {
+
     }
 
     public IEnumerator OnSpawn()
@@ -94,6 +105,7 @@ public class StreamSniperManager : BaseEnemy
 
         //Debug.Log("Animation finished!");
         isActive = true;
+        walking.Play();
         animator.SetTrigger("OnSpawn");
     }
     protected override void OnTriggerEnter(Collider other)
