@@ -39,8 +39,7 @@ public class StartingSoonUI : MonoBehaviour
         demoSelected.SetActive(false);
         centerSelected.SetActive(false);
         selectedLevel = asylumScene;
-        TaskMasterScript.instance.EndAllTasks();
-        TaskMasterScript.instance.ApplyAsylumTasks();
+        
     }
 
     public void SelectStation()
@@ -52,8 +51,7 @@ public class StartingSoonUI : MonoBehaviour
         demoSelected.SetActive(false);
         centerSelected.SetActive(false);
         selectedLevel = stationScene;
-        TaskMasterScript.instance.EndAllTasks();
-        TaskMasterScript.instance.ApplySubwayTasks();
+        
     }
 
     public void SelectDemo()
@@ -65,8 +63,7 @@ public class StartingSoonUI : MonoBehaviour
         demoSelected.SetActive(true);
         centerSelected.SetActive(false);
         selectedLevel = demoScene;
-        TaskMasterScript.instance.EndAllTasks();
-        TaskMasterScript.instance.ApplyTutorialTasks();
+        
     }
 
     public void SelectCenter()
@@ -78,8 +75,7 @@ public class StartingSoonUI : MonoBehaviour
         demoSelected.SetActive(false);
         centerSelected.SetActive(true);
         selectedLevel = centerScene;
-        TaskMasterScript.instance.EndAllTasks();
-        TaskMasterScript.instance.ApplyCityTasks();
+        
     }
 
     public void Play()
