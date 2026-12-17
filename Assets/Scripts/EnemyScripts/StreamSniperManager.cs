@@ -127,40 +127,6 @@ public class StreamSniperManager : BaseEnemy
         ChaseTarget();
     }
 
-    protected override void AttackBehavior()
-    {
-        float distanceToTarget =
-            Vector3.Distance(transform.position,
-                             chaseTarget.position);
-
-        Debug.Log(distanceToTarget);
-        if (distanceToTarget > attackRange)
-        {
-            Debug.Log(distanceToTarget);
-            currentState = EnemyState.Chase;
-            ChaseTarget();
-            return;
-        }
-
-        if (canAttack)
-        {
-            agent.velocity = Vector3.zero;
-            Attack();
-        }
-        Vector3 direction =
-            chaseTarget.position - transform.position;
-
-        direction.y = 0f;
-
-        Quaternion lookRotation =
-            Quaternion.LookRotation(direction);
-
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            lookRotation,
-            rotationSpeed * Time.deltaTime);
-    }
-
     protected override IEnumerator UpdateAnimations()
     {
         if (animator)
@@ -182,11 +148,8 @@ public class StreamSniperManager : BaseEnemy
             }
         }
     }
-    private void Attack()
+    protected override void Attack()
     {
-        Debug.Log("Attacked");
-        currentState = EnemyState.Attack;
-        agent.velocity = Vector3.zero;
-        canAttack = false;
+        
     }
 }

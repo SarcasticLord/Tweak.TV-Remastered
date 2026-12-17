@@ -11,18 +11,17 @@ public class BaseEnemy : MonoBehaviour
 
     //Audio variables
     protected AudioSource enemySounds;
+    
 
-
+    //Enums
     public enum EnemyState { Wander, Chase, Attack, Death, Stunned}
+    public enum EnemyType { RAT, BEE, STREAMSNIPER, SPIDER }
+    public EnemyType enemyType;
     public EnemyState currentState;
 
-    public enum EnemyType { RAT, BEE, STREAMSNIPER, SPIDER }
 
-    public EnemyType enemyType;
 
-    //Component variables
-    protected Rigidbody rb;
-    protected NavMeshAgent agent;
+
     [SerializeField] protected GameObject blood;
     [SerializeField] protected Material ghostMat;
     protected bool isDead;
@@ -71,6 +70,7 @@ public class BaseEnemy : MonoBehaviour
     [SerializeField] protected LayerMask obstructionMask;
     [SerializeField] protected LayerMask targetMask;
 
+    //Chase
     protected Transform chaseTarget;
     protected bool targetVisible = false;
     protected float lookTimer;
@@ -91,11 +91,16 @@ public class BaseEnemy : MonoBehaviour
 
     [SerializeField] protected Transform rayOrigin;
 
-    //Optional
-    protected Animator animator;
+    private Coroutine stunRoutine;
+    protected float nextAttackTime;
+
     //For pickup of rats/future enemies
     public bool isPickedUp;
 
+    //Components
+    protected Animator animator;        //Optional
+    protected Rigidbody rb;
+    protected NavMeshAgent agent;
 
     protected virtual void Awake()
     {
@@ -117,79 +122,96 @@ public class BaseEnemy : MonoBehaviour
 
     protected virtual void Start()
     {
-        // Debug.Log("Has blood:" + (blood != null));
-        enemySounds.Play();
+        if (enemySounds != null) 
+            enemySounds.Play();
+        if (animator != null && animator.runtimeAnimatorController != null)
+            StartCoroutine(UpdateAnimations());
+
+        currentState = EnemyState.Wander;
+        EnterState(currentState);
         stunTimer = 0f;
-        attackTimer = 0f;
         currentState = EnemyState.Wander;
         if (!ChooseNewWanderPoint())
             wanderTimer = idleTime;
-        if (animator != null || animator.runtimeAnimatorController == null)
+    }
+
+
+
+    public void ChangeState(EnemyState newState)
+    {
+        if (isDead || newState == currentState) return;
+        ExitState(currentState);
+        currentState = newState;
+        EnterState(newState);
+    }
+
+    protected virtual void EnterState(EnemyState state)
+    {
+        switch (state)
         {
-            StartCoroutine(UpdateAnimations());
+            case EnemyState.Wander:
+                agent.speed = wanderSpeed;
+                agent.stoppingDistance = 0.1f;
+                if (!ChooseNewWanderPoint()) wanderTimer = idleTime;
+                break;
+            case EnemyState.Chase:
+                agent.speed = chaseSpeed;
+                break;
+            case EnemyState.Attack:
+                agent.ResetPath();
+                break;
+            case EnemyState.Stunned:
+                stunRoutine = StartCoroutine(Stunned());
+                break;
+            case EnemyState.Death:
+                Death();
+                break;
         }
     }
 
+    protected virtual void ExitState(EnemyState state)
+    {
+        if (state == EnemyState.Stunned && stunRoutine != null)
+        {
+            StopCoroutine(stunRoutine);
+            stunRoutine = null;
+            agent.isStopped = false;
+        }
+    }
+
+
+
     protected virtual void Update()
     {
-        //if(rb.linearVelocity.magnitude > 15f) Death(); //Rat explodes when it reaches terminal velocity TODO: replace in the future probably
+
+        if (isDead || currentState == EnemyState.Stunned)
+            return;
 
         RotateTowardsMovement();
-        
         HandleLinks();
-        
+
         if (isJumping)
             return;
-        
+
         lookTimer += Time.deltaTime;
         lastSeenTimer += Time.deltaTime;
-        attackTimer += Time.deltaTime;
-        stunTimer += Time.deltaTime;
 
         if (lookTimer >= lookInterval)
         {
             lookTimer = 0f;
             Look();
-            
         }
-
 
         switch (currentState)
         {
-            case EnemyState.Wander:
-                agent.speed = wanderSpeed;
-                WanderBehavior();
-                break;
-
-            case EnemyState.Chase:
-                agent.speed = chaseSpeed;
-                ChaseBehavior();
-                break;
-
-            case EnemyState.Attack:
-                AttackBehavior();
-                if (attackTimer >= cooldown)
-                {
-                    canAttack = true;
-                    attackTimer = 0f;
-                }
-                break;
-            case EnemyState.Death:
-                if (!isDead)
-                {
-                    Death();
-                    isDead = true;
-                }
-                break;
-
-            case EnemyState.Stunned:
-                if (stunTimer >= stunCooldown)
-                {
-                    StartCoroutine(Stunned());
-                    stunTimer = 0f;
-                }
-                break;
+            case EnemyState.Wander: WanderBehavior(); break;
+            case EnemyState.Chase: ChaseBehavior(); break;
+            case EnemyState.Attack: AttackBehavior(); break;
         }
+
+        //attackTimer += Time.deltaTime;
+        //stunTimer += Time.deltaTime;
+
 
     }
 
@@ -199,14 +221,34 @@ public class BaseEnemy : MonoBehaviour
     {
         if (other.gameObject.CompareTag("PlayerHitbox"))
         {
-            Debug.Log("Death");
-            currentState = EnemyState.Death;
+            ChangeState(EnemyState.Death);
         }
         else if (other.gameObject.CompareTag("Stun"))
         {
-            Debug.Log("Stun");
-            currentState = EnemyState.Stunned;
+            ChangeState(EnemyState.Stunned);
         }
+    }
+    protected virtual void WanderBehavior()
+    {
+
+        if (targetVisible)
+        {
+            ChangeState(EnemyState.Chase);
+            return;
+        }
+
+        if (!ReachedDestination())
+            return;
+
+
+        wanderTimer += Time.deltaTime;
+
+        if (wanderTimer >= idleTime)
+        {
+            ChooseNewWanderPoint();
+        }
+
+       
     }
 
     protected virtual void ChaseBehavior()
@@ -214,22 +256,24 @@ public class BaseEnemy : MonoBehaviour
 
         if (chaseTarget == null)
         {
-            currentState = EnemyState.Wander;
+            ChangeState(EnemyState.Wander);
             return;
         }
 
         if (!targetVisible)
         {
+            agent.stoppingDistance = 0.1f; // go all the way to the last seen spot
             agent.SetDestination(lastTargetPos);
             if (lastSeenTimer >= targetMemoryTime)
             {
-                currentState = EnemyState.Wander;
                 chaseTarget = null;
-                ChooseNewWanderPoint();
+                ChangeState(EnemyState.Wander);
             }
 
             return;
         }
+
+        agent.stoppingDistance = attackRange;
 
         float distanceToTarget =
             Vector3.Distance(transform.position,
@@ -237,11 +281,12 @@ public class BaseEnemy : MonoBehaviour
  
         if (distanceToTarget <= attackRange)
         {
-            currentState = EnemyState.Attack;
-            agent.ResetPath();
-            return;
+            ChangeState(EnemyState.Attack);
         }
-        ChaseTarget();
+        else
+        {
+            ChaseTarget();
+        }
     }
 
     protected virtual void ChaseTarget()
@@ -265,93 +310,54 @@ public class BaseEnemy : MonoBehaviour
         }
     }
 
-    protected virtual void WanderBehavior()
-    {
 
-        if (targetVisible)
-        {
-            currentState = EnemyState.Chase;
-            return;
-        }
-
-        if (agent.pathPending || !ReachedDestination())
-            return;
-
-        wanderTimer += Time.deltaTime;
-
-        if (wanderTimer >= idleTime)
-        {
-            ChooseNewWanderPoint();
-        }
-
-        if (ReachedDestination())
-        {
-            agent.ResetPath();
-            wanderTimer += Time.deltaTime;
-
-            if (wanderTimer >= idleTime)
-            {
-                ChooseNewWanderPoint();
-            }
-        }
-    }
 
     protected virtual void AttackBehavior()
     {
-
         if (animator != null)
             animator.SetInteger("EnemyState", (int)EnemyState.Attack);
-
-        if (!targetVisible)
+        if (chaseTarget == null)
         {
-            if (lastSeenTimer <= targetMemoryTime)
-            {
-                currentState = EnemyState.Chase;
-                ChaseTarget();
-            }
+            ChangeState(EnemyState.Wander);
             return;
         }
 
-        float distanceToTarget =
-            Vector3.Distance(transform.position,
-                             chaseTarget.position);
- 
-        if (distanceToTarget > attackRange)
+        Vector3 playerDistance = chaseTarget.position - transform.position;
+
+
+        if (!targetVisible || playerDistance.magnitude > attackRange)
         {
-            currentState = EnemyState.Chase;
+            ChangeState(EnemyState.Chase);
             return;
         }
 
-        if (canAttack)
+        playerDistance.y = 0f;
+
+        if (playerDistance.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                Quaternion.LookRotation(playerDistance),
+                10f * Time.deltaTime);
+
+        if (Time.deltaTime >= attackTimer)
         {
-            agent.velocity = Vector3.zero;
-            
-            //Replace with Attack Function            
-            //Debug.Log("attack function");
-            
-            canAttack = false;
+            attackTimer = Time.deltaTime + cooldown;
+            Attack();
         }
-        Vector3 direction =
-            chaseTarget.position - transform.position;
- 
-        direction.y = 0f;
- 
-        Quaternion lookRotation =
-            Quaternion.LookRotation(direction);
- 
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            lookRotation,
-            10f * Time.deltaTime);
     }
+    protected virtual void Attack() { }   //Each separate enemy overrides this
 
 
     protected virtual void Death()
     {
-        Debug.Log("From Base Enemy: Im so dead, enemy type: " + enemyType);
-        // agent.enabled = false;
-        agent.velocity = Vector3.zero;
+
+        if (isDead) 
+            return;
         isDead = true;
+        StopAllCoroutines();
+        if (agent.isOnNavMesh) 
+            agent.ResetPath();
+        agent.enabled = false;
         enemySounds.Stop();
         if (GameController.instance != null)
             GameController.instance.decreaseCurrEnemyCount(enemyType);
@@ -361,13 +367,13 @@ public class BaseEnemy : MonoBehaviour
             animator.SetInteger("EnemyState", (int)EnemyState.Death);
         if (ghostMat != null)
         {
-            SkinnedMeshRenderer renderer = gameObject.GetComponentInChildren<SkinnedMeshRenderer>();
+            SkinnedMeshRenderer renderer = gameObject.GetComponentInChildren<SkinnedMeshRenderer>() ;
             Material[] mats = renderer.materials;
             for (int i = 0; i < mats.Length; i++)
             {
                 mats[i] = ghostMat;
-                renderer.materials = mats;
             }
+            renderer.materials = mats;
         }
         Collider[] cols = gameObject.GetComponents<Collider>();
         foreach (Collider col in cols)
@@ -381,12 +387,9 @@ public class BaseEnemy : MonoBehaviour
     {
 
         agent.isStopped = true;
+        agent.velocity = Vector3.zero;
         yield return new WaitForSeconds(stunDuration);
-        Debug.Log("Escaping stun");
-        agent.isStopped = false;
-        currentState = EnemyState.Wander;
-        yield return null;
-
+        ChangeState(EnemyState.Wander);
     }
 
 
@@ -422,7 +425,7 @@ public class BaseEnemy : MonoBehaviour
         OffMeshLinkData data = agent.currentOffMeshLinkData;
 
         Vector3 startPos = transform.position;
-        Vector3 endPos = data.endPos;
+        Vector3 endPos = data.endPos + Vector3.up * agent.baseOffset;
 
         agent.updatePosition = false;
         agent.isStopped = true;
@@ -485,7 +488,7 @@ public class BaseEnemy : MonoBehaviour
         foreach (Collider target in targets)
         {
             Vector3 directionToTarget =
-                (target.transform.position - transform.position).normalized;
+                (rayOrigin.transform.position - transform.position).normalized;
  
             float angle =
                 Vector3.Angle(transform.forward, directionToTarget);
@@ -494,7 +497,7 @@ public class BaseEnemy : MonoBehaviour
                 continue;
  
             float distance =
-                Vector3.Distance(transform.position,
+                Vector3.Distance(rayOrigin.position,
                                  target.transform.position);
  
             // Check if something blocks vision
